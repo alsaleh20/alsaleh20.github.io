@@ -443,18 +443,18 @@ Object.assign(translations.en, {
 Object.assign(translations.ar, {
   navFuture: "مستقبلاً",
   futureTitle: "مشاريع مستقبلية",
-  futureKicker: "التطوير الفعلي: يبدأ بعد أكثر من سنتين",
+  futureKicker: "قيد العمل: نسخة أولية غير قابلة للاستخدام بعد",
   futureDriverT: "تعريف (Driver) موحّد لـ NVIDIA و AMD",
-  futureDriverD: "تعريف واحد يشتغل على كروت NVIDIA و AMD، لتشغيل الذكاء الاصطناعي عليها بطريقة موحّدة. بلّش التخطيط له وبعض التجارب الأولية، والكود المستخدم مكتوب بـ Assembly و Rust."
+  futureDriverD: "تعريف واحد يشتغل على كروت NVIDIA و AMD، لتشغيل الذكاء الاصطناعي عليها بطريقة موحّدة. يوجد منه نسخة أولية غير قابلة للاستخدام بعد، والعمل عليه مستمر. المتوقع أن تجهز نسخة قابلة للاستخدام خلال سنتين أو أكثر. اللغات المستخدمة: CUDA و Rust و Assembly."
 });
 
 /* Future projects section */
 Object.assign(translations.en, {
   navFuture: "Future",
   futureTitle: "Future Projects",
-  futureKicker: "Full development: starts more than two years from now",
+  futureKicker: "In progress: an early version, not usable yet",
   futureDriverT: "A unified driver for NVIDIA and AMD",
-  futureDriverD: "One driver that works on both NVIDIA and AMD GPUs, to run AI on them in a unified way. Planning and some early experiments have started, and the code is written in Assembly and Rust."
+  futureDriverD: "One driver that works on both NVIDIA and AMD GPUs, to run AI on them in a unified way. There is an early version that is not usable yet, and work continues. A usable version is expected in two years or more. Languages used: CUDA, Rust and Assembly."
 });
 
 /* SuperAuto section */
