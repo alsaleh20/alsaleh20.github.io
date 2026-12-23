@@ -512,7 +512,6 @@ function executeCommand(cmd) {
           '• نصوّر ونخرج البثوث\n' +
           '• إنتاج إبداعي', 'cli-warning terminal-auto-dir');
         appendTerminalLine('[ التقنية الثقيلة — TECH-HEAVY ]\n' +
-          '• عندنا داتا سنتر\n' +
           '• نبرمج لك شيئاً خارجاً عن المألوف\n' +
           '• نهكّر ونصلّح\n' +
           '• نحميك\n' +
@@ -531,7 +530,6 @@ function executeCommand(cmd) {
           '  > We shoot and direct live streams\n' +
           '  > Creative production', 'cli-warning');
         appendTerminalLine('[ TECH-HEAVY ]\n' +
-          '  > Our own data center\n' +
           '  > We build software out of the ordinary\n' +
           '  > We hack and we fix\n' +
           '  > We protect you\n' +
