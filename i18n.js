@@ -443,18 +443,18 @@ Object.assign(translations.en, {
 Object.assign(translations.ar, {
   navFuture: "مستقبلاً",
   futureTitle: "مشاريع مستقبلية",
-  futureKicker: "البدء المخطط: بعد أكثر من سنتين",
+  futureKicker: "التطوير الفعلي: يبدأ بعد أكثر من سنتين",
   futureDriverT: "تعريف (Driver) موحّد لـ NVIDIA و AMD",
-  futureDriverD: "تعريف واحد يشتغل على كروت NVIDIA و AMD، لتشغيل الذكاء الاصطناعي عليها بطريقة موحّدة. المشروع لم يبدأ بعد."
+  futureDriverD: "تعريف واحد يشتغل على كروت NVIDIA و AMD، لتشغيل الذكاء الاصطناعي عليها بطريقة موحّدة. بلّش التخطيط له وبعض التجارب الأولية، والكود المستخدم مكتوب بـ Assembly و Rust."
 });
 
 /* Future projects section */
 Object.assign(translations.en, {
   navFuture: "Future",
   futureTitle: "Future Projects",
-  futureKicker: "Planned start: more than two years from now",
+  futureKicker: "Full development: starts more than two years from now",
   futureDriverT: "A unified driver for NVIDIA and AMD",
-  futureDriverD: "One driver that works on both NVIDIA and AMD GPUs, to run AI on them in a unified way. Work has not started yet."
+  futureDriverD: "One driver that works on both NVIDIA and AMD GPUs, to run AI on them in a unified way. Planning and some early experiments have started, and the code is written in Assembly and Rust."
 });
 
 /* SuperAuto section */
