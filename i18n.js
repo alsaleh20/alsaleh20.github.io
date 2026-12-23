@@ -483,6 +483,32 @@ Object.assign(translations.en, {
   superautoF3D: "We design it to run steadily and to scale as your work grows."
 });
 
+Object.assign(translations.ar, {
+  linkKhamsat: 'خمسات',
+  linkMostaql: 'مستقل',
+  linkBaaeed: 'بعيد',
+  linkHsoub: 'أكاديمية حسوب',
+  optPhone1: 'واتساب 1: 0775858328',
+  optPhone2: 'واتساب 2: 0779511729',
+  nameSaltTime: 'السلط تايم',
+  nameZO1: 'ZO1 - الأكاديمية'
+});
+
+Object.assign(translations.en, {
+  linkKhamsat: 'Khamsat',
+  linkMostaql: 'Mostaql',
+  linkBaaeed: 'Baaeed',
+  linkHsoub: 'Hsoub Academy',
+  optPhone1: 'WhatsApp 1: 0775858328',
+  optPhone2: 'WhatsApp 2: 0779511729',
+  nameSaltTime: 'Salt Time',
+  nameZO1: 'ZO1 Academy'
+});
+
+// First visit from a Chinese-language browser starts in Traditional Chinese
+if (!localStorage.getItem('portfolio_lang') && /^zh/i.test(navigator.language || '')) {
+  localStorage.setItem('portfolio_lang', 'zh-TW');
+}
 let currentLang = localStorage.getItem('portfolio_lang') || 'ar';
 
 function setLanguage(lang) {
@@ -521,18 +547,16 @@ function setLanguage(lang) {
     }
   });
 
-  // Update switcher button label if exists
-  const langToggleBtn = document.getElementById('lang-toggle-btn');
-  if (langToggleBtn) {
-    langToggleBtn.innerHTML = lang === 'ar' ? '🌐 English' : '🌐 عربي';
+  const langSelect = document.getElementById('lang-select');
+  if (langSelect) {
+    langSelect.value = lang;
   }
 }
 
-function toggleLanguage() {
-  const newLang = currentLang === 'ar' ? 'en' : 'ar';
-  setLanguage(newLang);
+function changeLanguage(lang) {
+  setLanguage(lang);
   // Trigger custom event so page scripts can re-render dynamic content if needed
-  window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: newLang } }));
+  window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: currentLang } }));
 }
 
 // Auto initialize on DOM ready

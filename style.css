@@ -250,6 +250,11 @@ code {
   transition: color var(--ease), border-color var(--ease);
 }
 
+.lang-switcher-btn option {
+  background: #05080d;
+  color: #f4f7fb;
+}
+
 .lang-switcher-btn:hover {
   border-color: var(--accent);
   color: var(--accent);

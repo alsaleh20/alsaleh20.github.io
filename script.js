@@ -124,7 +124,7 @@ function renderProjects(repos) {
   const filteredRepos = repos.filter(repo => !repo.fork && !hiddenRepos.includes((repo.name || '').toLowerCase()));
 
   if (filteredRepos.length === 0) {
-    container.innerHTML = `<p class="no-projects">${currentLang === 'en' ? 'No public projects found.' : 'لا توجد مشاريع عامة حالياً.'}</p>`;
+    container.innerHTML = `<p class="no-projects">${currentLang === 'zh-TW' ? '目前沒有公開的專案。' : currentLang === 'en' ? 'No public projects found.' : 'لا توجد مشاريع عامة حالياً.'}</p>`;
     return;
   }
 
@@ -134,7 +134,7 @@ function renderProjects(repos) {
     card.className = 'project-card';
 
     const safeTitle = escapeHTML(repo.name);
-    const fallbackDesc = currentLang === 'en' ? 'Featured GitHub repository by alsaleh20.' : 'مشروع مميز من مشاريع alsaleh20 المتاحة على GitHub.';
+    const fallbackDesc = currentLang === 'zh-TW' ? 'alsaleh20 在 GitHub 上的精選專案。' : currentLang === 'en' ? 'Featured GitHub repository by alsaleh20.' : 'مشروع مميز من مشاريع alsaleh20 المتاحة على GitHub.';
     const safeDesc = escapeHTML(repo.description || fallbackDesc);
     const safeLang = repo.language ? escapeHTML(repo.language) : null;
     const safeUrl = escapeHTML(repo.html_url);
@@ -160,7 +160,7 @@ function renderWorkflows(workflows) {
   const currentLang = localStorage.getItem('portfolio_lang') || 'ar';
 
   if (workflows.length === 0) {
-    container.innerHTML = `<p class="no-projects">${currentLang === 'en' ? 'No active automations found.' : 'لا توجد أتمتة نشطة حالياً.'}</p>`;
+    container.innerHTML = `<p class="no-projects">${currentLang === 'zh-TW' ? '目前沒有啟用中的自動化流程。' : currentLang === 'en' ? 'No active automations found.' : 'لا توجد أتمتة نشطة حالياً.'}</p>`;
     return;
   }
 
@@ -169,17 +169,18 @@ function renderWorkflows(workflows) {
     const card = document.createElement('div');
     card.className = 'project-card';
 
-    const safeTitle = escapeHTML(flow.name);
-    const fallbackDesc = currentLang === 'en' ? 'Active workflow automation ready for n8n execution.' : 'أتمتة سير عمل نشطة وجاهزة للاستخدام في منصة n8n.';
-    const safeDesc = escapeHTML(flow.description || fallbackDesc);
-    const formattedDate = new Date(flow.updatedAt).toLocaleDateString(currentLang === 'en' ? 'en-US' : 'ar-JO', {
+    const zh = currentLang === 'zh-TW' ? workflowTextZh[flow.fileUrl] : null;
+    const safeTitle = escapeHTML(zh ? zh.name : flow.name);
+    const fallbackDesc = currentLang === 'zh-TW' ? '可直接在 n8n 執行的自動化流程。' : currentLang === 'en' ? 'Active workflow automation ready for n8n execution.' : 'أتمتة سير عمل نشطة وجاهزة للاستخدام في منصة n8n.';
+    const safeDesc = escapeHTML(zh ? zh.description : flow.description || fallbackDesc);
+    const formattedDate = new Date(flow.updatedAt).toLocaleDateString(currentLang === 'zh-TW' ? 'zh-TW' : currentLang === 'en' ? 'en-US' : 'ar-JO', {
       year: 'numeric',
       month: 'short',
       day: 'numeric'
     });
     const fileUrl = flow.fileUrl ? escapeHTML(flow.fileUrl) : null;
-    const activeLabel = flow.active ? (currentLang === 'en' ? 'Active' : 'نشط') : (currentLang === 'en' ? 'Inactive' : 'غير نشط');
-    const downloadLabel = currentLang === 'en' ? '📥 Download JSON' : '📥 تحميل JSON';
+    const activeLabel = flow.active ? (currentLang === 'zh-TW' ? '啟用中' : currentLang === 'en' ? 'Active' : 'نشط') : (currentLang === 'zh-TW' ? '未啟用' : currentLang === 'en' ? 'Inactive' : 'غير نشط');
+    const downloadLabel = currentLang === 'zh-TW' ? '📥 下載 JSON' : currentLang === 'en' ? '📥 Download JSON' : '📥 تحميل JSON';
 
     card.innerHTML = `
       <h3 class="project-title" style="color: var(--white); margin-bottom: 0.5rem;">
@@ -200,6 +201,7 @@ function renderWorkflows(workflows) {
 }
 
 window.addEventListener('languageChanged', () => {
+  if (document.getElementById('roi-hours')) calculateAutomationRoi();
   try {
     const cachedRepos = localStorage.getItem('alsaleh20_repos_cache');
     if (cachedRepos) renderProjects(JSON.parse(cachedRepos));
@@ -1274,8 +1276,8 @@ function calculateAutomationRoi() {
   const hoursEl = document.getElementById('roi-saved-hours');
   const moneyEl = document.getElementById('roi-saved-money');
 
-  if (hoursEl) hoursEl.textContent = `${totalSavedHoursMonthly} ساعة ⏳`;
-  if (moneyEl) moneyEl.textContent = `$${totalSavedMoneyMonthly.toLocaleString()} دولار 💰`;
+  if (hoursEl) hoursEl.textContent = `${totalSavedHoursMonthly} ${translations[currentLang].hoursUnit}`;
+  if (moneyEl) moneyEl.textContent = `$${totalSavedMoneyMonthly.toLocaleString()} ${translations[currentLang].moneyUnit}`;
 }
 
 document.addEventListener('DOMContentLoaded', () => {

@@ -69,6 +69,7 @@ const staticWebsites = [
     name: 'Pure Touch Plus',
     description_ar: 'موقع شركة Pure Touch Plus المتخصصة في خدمات التنظيف والتعقيم الاحترافية الشاملة.',
     description_en: 'Official website for Pure Touch Plus, specializing in professional cleaning & disinfection.',
+    description_zh: 'Pure Touch Plus 官方網站，提供專業的清潔與消毒服務。',
     url: 'https://puretouchplus.com/',
     metaLang: 'Website',
     metaIcon: '🌐 Live'
@@ -78,9 +79,10 @@ const staticWebsites = [
     category: 'websites',
     badgeClass: 'badge-website',
     badgeText: 'Website',
-    name: 'السلط تايم (Salt Time)',
+    name: 'السلط تايم (Salt Time)', name_intl: 'Salt Time',
     description_ar: 'موقع إخباري مخصص لنشر أخبار مدينة السلط والمملكة الأردنية الهاشمية.',
     description_en: 'News portal dedicated to reporting news from As-Salt city and Hashemite Kingdom of Jordan.',
+    description_zh: '報導約旦 As-Salt 市與約旦哈希米王國新聞的新聞網站。',
     url: 'https://ashrafaldbas.com/',
     metaLang: 'Website',
     metaIcon: '🌐 Live'
@@ -98,6 +100,7 @@ const staticCreations = [
     name: 'Golden Meal App',
     description_ar: 'تطبيق وجبات طعام وتصميم واجهة تفاعلية.',
     description_en: 'Food ordering app frontend and interactive layout.',
+    description_zh: '餐點訂購應用程式前端與互動版面。',
     url: 'pro_frontends/goldenmeal/index.html',
     metaLang: 'HTML/CSS/JS',
     metaIcon: '🌐 Preview'
@@ -107,9 +110,10 @@ const staticCreations = [
     category: 'creations',
     badgeClass: 'badge-creation',
     badgeText: 'Creation',
-    name: 'ZO1 - الأكاديمية (ZO1 Academy)',
+    name: 'ZO1 - الأكاديمية (ZO1 Academy)', name_intl: 'ZO1 Academy',
     description_ar: 'تصميم واجهة المنصة التعليمية والأكاديمية.',
     description_en: 'Educational and academic platform interface.',
+    description_zh: '教育與學術平台介面。',
     url: 'pro_frontends/ZO1/index.html',
     metaLang: 'HTML/CSS/JS',
     metaIcon: '🌐 Preview'
@@ -122,6 +126,7 @@ const staticCreations = [
     name: 'IDE Code Editor UI',
     description_ar: 'واجهة بيئة تطوير برمجية كود ومحرر نصوص.',
     description_en: 'Cloud IDE code editor & terminal layout.',
+    description_zh: '雲端 IDE 程式編輯器與終端機版面。',
     url: 'pro_frontends/ide cood/frontend/index.html',
     metaLang: 'HTML/CSS/JS',
     metaIcon: '🌐 Preview'
@@ -257,7 +262,8 @@ function renderAllProjects() {
     if (searchQuery) {
       const nameMatch = (item.name || '').toLowerCase().includes(searchQuery);
       const descArMatch = (item.description_ar || '').toLowerCase().includes(searchQuery);
-      const descEnMatch = (item.description_en || '').toLowerCase().includes(searchQuery);
+      const descEnMatch = (item.description_en || '').toLowerCase().includes(searchQuery)
+        || (item.description_zh || '').includes(searchQuery);
       return nameMatch || descArMatch || descEnMatch;
     }
 
@@ -265,7 +271,7 @@ function renderAllProjects() {
   });
 
   if (filtered.length === 0) {
-    container.innerHTML = `<p class="no-projects" style="grid-column: 1/-1; text-align: center; color: var(--grey); padding: 2rem;">${lang === 'ar' ? 'لا توجد مشاريع تطابق بحثك.' : 'No projects match your search.'}</p>`;
+    container.innerHTML = `<p class="no-projects" style="grid-column: 1/-1; text-align: center; color: var(--grey); padding: 2rem;">${lang === 'zh-TW' ? '沒有符合搜尋條件的專案。' : lang === 'ar' ? 'لا توجد مشاريع تطابق بحثك.' : 'No projects match your search.'}</p>`;
     return;
   }
 
@@ -274,13 +280,14 @@ function renderAllProjects() {
     const card = document.createElement('div');
     card.className = 'project-card';
 
-    const title = escapeHTML(item.name);
-    const desc = escapeHTML(lang === 'en' ? item.description_en : item.description_ar);
+    const zh = lang === 'zh-TW' && item.fileUrl ? workflowTextZh[item.fileUrl] : null;
+    const title = escapeHTML(zh ? zh.name : (lang !== 'ar' && item.name_intl) || item.name);
+    const desc = escapeHTML(zh ? zh.description : lang === 'zh-TW' ? (item.description_zh || item.description_en) : lang === 'en' ? item.description_en : item.description_ar);
     const url = escapeHTML(item.url);
 
     let downloadBtn = '';
     if (item.category === 'n8n' && item.fileUrl) {
-      downloadBtn = `<a href="${escapeHTML(item.fileUrl)}" download class="project-download">📥 ${lang === 'en' ? 'Download JSON' : 'تحميل JSON'}</a>`;
+      downloadBtn = `<a href="${escapeHTML(item.fileUrl)}" download class="project-download">📥 ${lang === 'zh-TW' ? '下載 JSON' : lang === 'en' ? 'Download JSON' : 'تحميل JSON'}</a>`;
     }
 
     card.innerHTML = `
@@ -292,7 +299,7 @@ function renderAllProjects() {
       <div class="project-meta">
         <span class="project-lang">
           <span class="lang-dot is-live"></span>
-          ${escapeHTML(item.metaLang)}
+          ${escapeHTML(item.category === 'n8n' && lang === 'zh-TW' ? (item.active ? '啟用中' : '未啟用') : item.metaLang)}
         </span>
         ${downloadBtn}
         <span class="project-stars" style="margin-left: 0.5rem;">${escapeHTML(item.metaIcon)}</span>
