@@ -195,6 +195,8 @@ translations['zh-TW'] = {
   driverMoreBtn: '專案故事與實驗',
   driverSummary: '兩家不同廠商的顯示卡，像一個團隊一起工作。',
   driverName: '暫定名稱：AMIDIA',
+  driverBaseH: '專案基礎：顯示卡直接通訊',
+  driverBase: '此驅動程式讓主機板允許顯示卡彼此直接通訊，資料不必先經過 CPU。這正是 CrossFire（用兩張卡跑遊戲）這類構想所缺少的：它只支援 AMD 顯示卡，無法讓 NVIDIA 與 AMD 顯示卡直接連通。',
   driverStoryH: '故事',
   driverStory: '一切從一個問題開始：為什麼 NVIDIA 和 AMD 顯示卡不能用同一個驅動程式一起工作？本專案的目標是以更高的效率同時在兩者上執行 AI。目前為早期版本，尚無法使用；可使用的版本預計兩年或更久後推出。',
   driverSetupH: '測試硬體',
