@@ -210,7 +210,7 @@ translations['zh-TW'] = {
   driverBarQwen: 'Qwen2.5-Coder 7B：兩卡直接通訊',
   driverChartNote: '不穩定版本的初步量測。數值為相對值：100 代表各模型未使用直接通訊時的速度，淡色部分為結果範圍（125 至 130）。',
   driverCudaH: '實驗二：在 AMD 顯示卡上執行 CUDA',
-  driverCuda: '在早期實驗中，CUDA 程式碼已能在 RX 5700 XT 上原生執行。',
+  driverCuda: '在早期實驗中，我把 CUDA 函式庫以 Rust 重新撰寫，將 CUDA 核心（CUDA Cores）的概念套用到 AMD 顯示卡上，程式碼已能在 RX 5700 XT 上原生執行。單靠這張卡，推論速度就提升了 16%。',
   driverLangH: '使用語言',
   driverBack: '返回未來專案'
 };
