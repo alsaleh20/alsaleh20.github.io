@@ -197,6 +197,7 @@ translations['zh-TW'] = {
   driverName: '暫定名稱：AMIDIA',
   driverBaseH: '專案基礎：顯示卡直接通訊',
   driverBase: '我分析了兩種架構的多張顯示卡，包括 GTX 1080 與 AMD Radeon RX 系列，並做了大量的逆向工程。當我嘗試套用類似 CrossFire（用兩張卡跑遊戲）的技術時，發現資料在到達第二張卡之前會先經過 CPU，使延遲大幅增加。我用自己的方法嘗試解決，成功讓主機板的控制器允許顯示卡直接通訊。這就是本專案的基礎。',
+  driverSli: '我主要研究 NVIDIA 的 SLI 技術，因為它的延遲較高。根據我的分析，CrossFire 比 SLI 更成熟。我還注意到，在某些遊戲中，顯示卡一起處理著色器（Shaders），之後要等待 CPU 發出的渲染訊號。',
   driverStoryH: '故事',
   driverStory: '一切從一個問題開始：為什麼 NVIDIA 和 AMD 顯示卡不能用同一個驅動程式一起工作？本專案的目標是以更高的效率同時在兩者上執行 AI。目前為早期版本，尚無法使用；可使用的版本預計兩年或更久後推出。',
   driverSetupH: '測試硬體',
