@@ -443,18 +443,18 @@ Object.assign(translations.en, {
 Object.assign(translations.ar, {
   navFuture: "مستقبلاً",
   futureTitle: "مشاريع مستقبلية",
-  futureKicker: "قيد العمل: نسخة أولية غير قابلة للاستخدام بعد",
+  futureKicker: "قيد العمل: تجارب أولية، وغير مستقر بعد",
   futureDriverT: "تعريف (Driver) موحّد لـ NVIDIA و AMD",
-  futureDriverD: "درايفر واحد يشغّل كروت NVIDIA و AMD مع بعض، لتشغيل الذكاء الاصطناعي عليها بكفاءة أعلى. يوجد منه نسخة أولية غير قابلة للاستخدام بعد، والعمل عليه مستمر. المتوقع أن تجهز نسخة قابلة للاستخدام خلال سنتين أو أكثر. اللغات المستخدمة: CUDA و Rust و Assembly."
+  futureDriverD: "درايفر واحد يشغّل كروت NVIDIA و AMD مع بعض، لتشغيل الذكاء الاصطناعي عليها بكفاءة أعلى. التقديرات الأولية من محاكاة على RX 5700 XT و RTX 3060 تشير لزيادة بسرعة الاستدلال بين 12% و30% حسب النموذج."
 });
 
 /* Future projects section */
 Object.assign(translations.en, {
   navFuture: "Future",
   futureTitle: "Future Projects",
-  futureKicker: "In progress: an early version, not usable yet",
+  futureKicker: "In progress: early experiments, not stable yet",
   futureDriverT: "A unified driver for NVIDIA and AMD",
-  futureDriverD: "One driver that runs NVIDIA and AMD GPUs together, to run AI on them with higher efficiency. There is an early version that is not usable yet, and work continues. A usable version is expected in two years or more. Languages used: CUDA, Rust and Assembly."
+  futureDriverD: "One driver that runs NVIDIA and AMD GPUs together, to run AI on them with higher efficiency. Early simulation estimates for an RX 5700 XT and an RTX 3060 point to a 12% to 30% gain in inference speed, depending on the model."
 });
 
 /* SuperAuto section */
@@ -503,6 +503,50 @@ Object.assign(translations.en, {
   optPhone2: 'WhatsApp 2: 0779511729',
   nameSaltTime: 'Salt Time',
   nameZO1: 'ZO1 Academy'
+});
+
+Object.assign(translations.ar, {
+  driverMoreBtn: 'قصة المشروع والتجارب',
+  driverSummary: 'كرتان من شركتين مختلفتين يشتغلان كأنهما فريق واحد.',
+  driverName: 'الاسم الأولي: <bdi>AMIDIA</bdi>',
+  driverBaseH: 'أساس المشروع: تواصل مباشر بين الكروت',
+  driverBase: 'حلّلت أكثر من كرت من المعماريتين، منها مجموعة من كروت GTX 1080 و GTX 1080 Ti، وكروت AMD من نوع RX 480 و RX 580، وعملت عليها هندسة عكسية (Reverse Engineering) بشكل كبير. ولما حاولت أطبّق عليها تقنية مشابهة لـ CrossFire (تشغيل اللعبة على كرتين)، لاحظت إن الاعتماد على الرامات والمعالج بين الكرتين بيزيد زمن التأخير (Latency) كثير. وبتجربتي كانت التقنية سيئة جداً وغير قابلة للاستخدام أبداً. حاولت أقلل دور المعالج بطريقتي، وقدرت أخلي كنترولر اللوحة يسمح للكروت تتواصل مع بعضها بشكل مباشر. وهاد أساس المشروع.',
+  driverSli: 'من تحليلي: CrossFire من AMD فيها تواصل مباشر بين الكرتين، بس بتعتمد كثير على المعالج. أما SLI من NVIDIA فبتعتمد على الكرت بشكل بحت، حتى مع وجود وصلة خارجية بين الكرتين. ركّزت أكثر على SLI لأن التأخير (Latency) فيها كان أعلى، وكانت CrossFire أنضج منها على بعض كروت RX، مش على كلها. ولاحظت إنه في بعض الألعاب كانت الكروت تعالج الشيدرز (Shaders) مع بعض، وبعدها تنتظر إشارة الرندر من المعالج.',
+  driverStoryH: 'القصة',
+  driverStory: 'الفكرة بدأت من سؤال: ليش ما يشتغل كرت NVIDIA وكرت AMD مع بعض بدرايفر واحد؟ المشروع هدفه تشغيل الذكاء الاصطناعي على الاثنين معاً بكفاءة أعلى. النسخة الحالية أولية وغير قابلة للاستخدام، والمتوقع أن تجهز نسخة قابلة للاستخدام خلال سنتين أو أكثر.',
+  driverSetupH: 'عتاد التجربة',
+  driverSetup: '<li><strong>AMD:</strong> Radeon RX 5700 XT بذاكرة 8 جيجا.</li><li><strong>NVIDIA:</strong> GeForce RTX 3060 بذاكرة 8 جيجا.</li><li><strong>مجموع ذاكرة الكرتين:</strong> 16 جيجا.</li><li><strong>النموذج المستخدم بالتجربة:</strong> Gemma 4 12B (حوالي 12 مليار بارامتر).</li><li><strong>نموذج ثانٍ:</strong> Qwen2.5-Coder 7B (حوالي 7 مليار بارامتر).</li>',
+  driverP2pH: 'التجربة: تواصل مباشر بين الكرتين',
+  driverP2p: 'من خلال كنترولر اللوحة الأم، صار الكرتان يتبادلان البيانات تلقائياً دون إرسالها إلى المعالج. النتيجة التقديرية من محاكاة: سرعة الاستدلال زادت 12% على Gemma 4، وبين 25% و30% على Qwen2.5-Coder 7B، لكن التشغيل غير مستقر لأن المشروع في أوله.',
+  driverChartH: 'سرعة الاستدلال (نسبية)',
+  driverBarBase: 'البيانات تمر عبر المعالج',
+  driverBarP2p: 'Gemma 4 12B: تواصل مباشر',
+  driverBarQwen: 'Qwen2.5-Coder 7B: تواصل مباشر',
+  driverChartNote: 'أرقام تقديرية من محاكاة، لنسخة غير مستقرة. القيم نسبية: 100 هي سرعة كل نموذج دون التواصل المباشر، والجزء الباهت هو مدى النتيجة (125 إلى 130).',
+  driverLangH: 'اللغات المستخدمة',
+  driverBack: 'عودة إلى المشاريع المستقبلية'
+});
+
+Object.assign(translations.en, {
+  driverMoreBtn: 'Project story and experiments',
+  driverSummary: 'Two GPUs from two different makers working as one team.',
+  driverName: 'Working name: AMIDIA',
+  driverBaseH: 'The foundation: cards talking directly',
+  driverBase: 'I analyzed several cards from both architectures, including a set of GTX 1080 and GTX 1080 Ti cards and AMD RX 480 and RX 580 cards, and did extensive reverse engineering on them. When I tried a technique similar to CrossFire (running a game on two cards), I noticed that relying on RAM and the CPU between the two cards adds a lot of latency. In my experience the technology was very poor and completely unusable. I tried to reduce the CPU’s role my own way, and managed to get the motherboard’s controller to let the cards communicate directly. That is the foundation of the project.',
+  driverSli: 'From my analysis: AMD’s CrossFire has direct communication between the two cards, but relies heavily on the CPU. NVIDIA’s SLI relies purely on the card, even with an external bridge between the two cards. I focused mostly on SLI because its latency was higher, and CrossFire was more mature than it on some RX cards, though not on all of them. I also noticed that in some games the cards processed the shaders together and then waited for a render signal from the CPU.',
+  driverStoryH: 'The story',
+  driverStory: 'It started with a question: why can’t an NVIDIA card and an AMD card work together under one driver? The goal is to run AI on both at once with higher efficiency. The current version is early and not usable; a usable one is expected in two years or more.',
+  driverSetupH: 'Test hardware',
+  driverSetup: '<li><strong>AMD:</strong> Radeon RX 5700 XT, 8 GB.</li><li><strong>NVIDIA:</strong> GeForce RTX 3060, 8 GB.</li><li><strong>Combined GPU memory:</strong> 16 GB.</li><li><strong>Model used in the test:</strong> Gemma 4 12B (about 12 billion parameters).</li><li><strong>Second model:</strong> Qwen2.5-Coder 7B (about 7 billion parameters).</li>',
+  driverP2pH: 'Experiment: the two cards talking directly',
+  driverP2p: 'Using the motherboard’s controller, the two cards exchange data automatically without sending it through the CPU. Estimated result from simulation: inference got 12% faster on Gemma 4 and 25% to 30% faster on Qwen2.5-Coder 7B, but it is not stable yet because the project is at its start.',
+  driverChartH: 'Inference speed (relative)',
+  driverBarBase: 'Data goes through the CPU',
+  driverBarP2p: 'Gemma 4 12B: direct card-to-card',
+  driverBarQwen: 'Qwen2.5-Coder 7B: direct card-to-card',
+  driverChartNote: 'Estimates from simulation, for an unstable version. Values are relative: 100 is each model’s speed without direct communication, and the faded part is the range of results (125 to 130).',
+  driverLangH: 'Languages used',
+  driverBack: 'Back to future projects'
 });
 
 // First visit from a Chinese-language browser starts in Traditional Chinese

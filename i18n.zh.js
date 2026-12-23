@@ -172,9 +172,9 @@ translations['zh-TW'] = {
   gltchStep4D: '負責日常營運與監控，並保護我們打造的成果。',
   navFuture: '未來',
   futureTitle: '未來專案',
-  futureKicker: '進行中：早期版本，尚無法使用',
+  futureKicker: '進行中：早期實驗，尚不穩定',
   futureDriverT: 'NVIDIA 與 AMD 的統一驅動程式',
-  futureDriverD: '一個驅動程式同時驅動 NVIDIA 與 AMD 顯示卡，以更高的效率在上面執行 AI。目前已有尚無法使用的早期版本，開發持續進行中。預計兩年或更久後推出可使用的版本。使用語言：CUDA、Rust 與 Assembly。',
+  futureDriverD: '一個驅動程式同時驅動 NVIDIA 與 AMD 顯示卡，以更高的效率執行 AI。針對 RX 5700 XT 與 RTX 3060 的初步模擬估算顯示，推論速度提升 12% 至 30%（依模型而定）。',
   superautoTitle: 'SuperAuto：客製化自動化平台',
   superautoKicker: '什麼是 SuperAuto？',
   superautoStory: '字面意思：「Super」代表超越一般，「Auto」是 automation（自動化）的縮寫，也就是讓重複的工作自己完成。實際上：這是專為您的工作打造的自動化平台，以應用程式或網路服務的形式運作。',
@@ -191,7 +191,26 @@ translations['zh-TW'] = {
   optPhone1: 'WhatsApp 1：0775858328',
   optPhone2: 'WhatsApp 2：0779511729',
   nameSaltTime: 'Salt Time',
-  nameZO1: 'ZO1 學院'
+  nameZO1: 'ZO1 學院',
+  driverMoreBtn: '專案故事與實驗',
+  driverSummary: '兩家不同廠商的顯示卡，像一個團隊一起工作。',
+  driverName: '暫定名稱：AMIDIA',
+  driverBaseH: '專案基礎：顯示卡直接通訊',
+  driverBase: '我分析了兩種架構的多張顯示卡，包括多張 GTX 1080、GTX 1080 Ti，以及 AMD RX 480、RX 580，並做了大量的逆向工程。當我嘗試套用類似 CrossFire（用兩張卡跑遊戲）的技術時，發現兩張卡之間若依賴記憶體與 CPU，延遲會大幅增加。就我的經驗，這項技術非常糟糕，完全無法使用。我用自己的方法嘗試降低 CPU 的角色，成功讓主機板的控制器允許顯示卡直接通訊。這就是本專案的基礎。',
+  driverSli: '根據我的分析：AMD 的 CrossFire 讓兩張卡直接通訊，但非常依賴 CPU。NVIDIA 的 SLI 則完全依靠顯示卡本身，即使兩張卡之間有外接橋接器也是如此。我主要研究 SLI，因為它的延遲較高；在部分 RX 顯示卡上 CrossFire 比它更成熟，但並非所有型號都如此。我還注意到，在某些遊戲中，顯示卡一起處理著色器（Shaders），之後要等待 CPU 發出的渲染訊號。',
+  driverStoryH: '故事',
+  driverStory: '一切從一個問題開始：為什麼 NVIDIA 和 AMD 顯示卡不能用同一個驅動程式一起工作？本專案的目標是以更高的效率同時在兩者上執行 AI。目前為早期版本，尚無法使用；可使用的版本預計兩年或更久後推出。',
+  driverSetupH: '測試硬體',
+  driverSetup: '<li><strong>AMD：</strong>Radeon RX 5700 XT，8 GB。</li><li><strong>NVIDIA：</strong>GeForce RTX 3060，8 GB。</li><li><strong>兩張卡記憶體合計：</strong>16 GB。</li><li><strong>測試使用的模型：</strong>Gemma 4 12B（約 120 億參數）。</li><li><strong>第二個模型：</strong>Qwen2.5-Coder 7B（約 70 億參數）。</li>',
+  driverP2pH: '實驗：兩張卡直接通訊',
+  driverP2p: '透過主機板的控制器，兩張卡可自動交換資料，不需經過 CPU。模擬估算結果：推論速度在 Gemma 4 上提升 12%，在 Qwen2.5-Coder 7B 上提升 25% 至 30%，但由於專案仍在起步階段，運作尚不穩定。',
+  driverChartH: '推論速度（相對值）',
+  driverBarBase: '資料經由 CPU',
+  driverBarP2p: 'Gemma 4 12B：兩卡直接通訊',
+  driverBarQwen: 'Qwen2.5-Coder 7B：兩卡直接通訊',
+  driverChartNote: '不穩定版本的模擬估算值。數值為相對值：100 代表各模型未使用直接通訊時的速度，淡色部分為結果範圍（125 至 130）。',
+  driverLangH: '使用語言',
+  driverBack: '返回未來專案'
 };
 
 // Keyed by the workflow's JSON file name
@@ -201,5 +220,5 @@ const workflowTextZh = {
   'workflows/unified_webhook_input.json': { name: '統一網頁通知中樞 (Webhook Notification Hub)', description: '接收並分類網站通知（訊息、訂單、錯誤與成功事件），立即送到指定的 Telegram 頻道。' },
   'workflows/ai_lead_generator.json': { name: '潛在客戶開發與陌生開發信 (Gemini + GPT-4)', description: '在本機蒐集公司資料、用 Gemini 擷取電子郵件，並透過 GPT-4 寄送行銷信件的完整系統。' },
   'workflows/google_sheets_task_agent.json': { name: '智慧任務管理代理 (Google Sheets + GPT-4o)', description: '互動式 AI 代理，理解指令後在 Google Sheets 中新增、更新與刪除任務清單。' },
-  'workflows/telegram_gmail_assistant.json': { name: 'Telegram 郵件助理代理', description: '智慧助理，可直接在 Telegram 中用 Gemini 撰寫、審閱、存為草稿並寄出電子郵件。' },
+  'workflows/telegram_gmail_assistant.json': { name: 'Telegram 郵件助理代理', description: '智慧助理，可直接在 Telegram 中用 Gemini 撰寫、審閱、存為草稿並寄出電子郵件。' }
 };
