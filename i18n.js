@@ -524,7 +524,7 @@ Object.assign(translations.ar, {
   driverBarQwen: 'Qwen2.5-Coder 7B: تواصل مباشر',
   driverChartNote: 'قياس أولي من نسخة غير مستقرة. القيم نسبية: 100 هي سرعة كل نموذج دون التواصل المباشر، والجزء الباهت هو مدى النتيجة (125 إلى 130).',
   driverCudaH: 'التجربة 2: CUDA على كرت AMD',
-  driverCuda: 'في تجارب أولية، قدرت أطبّق فكرة أنوية CUDA (CUDA Cores) على كروت AMD: كتبت بلغة Rust مكتبات خاصة فيّ، بتشتغل بطريقة مشابهة لمكتبات CUDA (مش إعادة كتابة لمكتبات CUDA نفسها)، وبتخلي كرت AMD يفهم مكتبات CUDA ومكتباتي. واشتغل الكود بشكل أصلي (Native) على كرت RX 5700 XT، والكرت لحاله أعطى زيادة 16% بسرعة الاستدلال. ومكتباتي أعطت بشكل أولي 22% زيادة في الأداء الخام، وبتقوّي أداء الكرت العام حتى بالألعاب: على Full HD وإعدادات متوسطة، التقدير زيادة من 16% إلى 22% بمتوسط الإطارات، وحوالي 33% بأدنى 1% (1% Low). هاي أرقام تقديرية من الذاكرة، مش قياسات موثّقة.',
+  driverCuda: 'في تجارب أولية، قدرت أطبّق فكرة أنوية CUDA (CUDA Cores) على كروت AMD: كتبت بلغة Rust مكتبات خاصة فيّ، بتشتغل بطريقة مشابهة لمكتبات CUDA (مش إعادة كتابة لمكتبات CUDA نفسها)، وبتخلي كرت AMD يفهم مكتبات CUDA ومكتباتي. واشتغل الكود بشكل أصلي (Native) على كرت RX 5700 XT، والكرت لحاله أعطى زيادة 16% بسرعة الاستدلال. ومكتباتي أعطت بشكل أولي 22% زيادة في الأداء الخام، وبتقوّي أداء الكرت العام حتى بالألعاب: على Full HD، كان الأداء الأصلي قبل التعديل بمتوسط 120 إلى 132 إطار بالثانية، وأدنى 1% (1% Low) بين 80 و90. وبعد التعديلات على الدرايفر، على إعدادات متوسطة، زاد المتوسط من 16% إلى 22%، وأدنى 1% حوالي 33%. هاي أرقام من الذاكرة، مش قياسات موثّقة.',
   driverLangH: 'اللغات المستخدمة',
   driverBack: 'عودة إلى المشاريع المستقبلية'
 });
@@ -548,7 +548,7 @@ Object.assign(translations.en, {
   driverBarQwen: 'Qwen2.5-Coder 7B: direct card-to-card',
   driverChartNote: 'A preliminary measurement from an unstable version. Values are relative: 100 is each model’s speed without direct communication, and the faded part is the range of results (125 to 130).',
   driverCudaH: 'Experiment 2: CUDA on an AMD card',
-  driverCuda: 'In early experiments, I applied the idea of CUDA cores to AMD cards: I wrote my own libraries in Rust that work in a way similar to the CUDA libraries (not a rewrite of the CUDA libraries themselves) and let the AMD card understand both CUDA libraries and mine. The code ran natively on the RX 5700 XT, and that card on its own showed a 16% gain in inference speed. In early results my libraries added 22% in raw performance, making the card stronger overall, including in games: at Full HD on medium settings, the estimate is 16% to 22% higher average FPS and about 33% higher 1% lows. These are estimates from memory, not recorded measurements.',
+  driverCuda: 'In early experiments, I applied the idea of CUDA cores to AMD cards: I wrote my own libraries in Rust that work in a way similar to the CUDA libraries (not a rewrite of the CUDA libraries themselves) and let the AMD card understand both CUDA libraries and mine. The code ran natively on the RX 5700 XT, and that card on its own showed a 16% gain in inference speed. In early results my libraries added 22% in raw performance, making the card stronger overall, including in games: at Full HD, the original performance before the changes averaged 120 to 132 FPS, with 1% lows of 80 to 90. After the driver changes, on medium settings, the average rose 16% to 22% and the 1% lows about 33%. These figures are from memory, not recorded measurements.',
   driverLangH: 'Languages used',
   driverBack: 'Back to future projects'
 });
