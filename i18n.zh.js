@@ -209,8 +209,6 @@ translations['zh-TW'] = {
   driverBarP2p: 'Gemma 4 12B：兩卡直接通訊',
   driverBarQwen: 'Qwen2.5-Coder 7B：兩卡直接通訊',
   driverChartNote: '不穩定版本的模擬估算值。數值為相對值：100 代表各模型未使用直接通訊時的速度，淡色部分為結果範圍（125 至 130）。',
-  driverCudaH: '實驗二：在 AMD 顯示卡上執行 CUDA',
-  driverCuda: '在早期實驗中，我把 CUDA 核心（CUDA Cores）的概念套用到 AMD 顯示卡上：用 Rust 撰寫自己的函式庫，運作方式與 CUDA 函式庫類似（並非重寫 CUDA 函式庫本身），讓 AMD 顯示卡能理解 CUDA 函式庫和我的函式庫。程式碼已能在 RX 5700 XT 上原生執行，在模擬中，單靠這張卡推論速度估計提升 16%。估計我的函式庫讓原始效能提升 22%，整體效能更強，連遊戲也是。我並未實際執行《Battlefield 6》或《Call of Duty: Black Ops 6》，而是用模擬其執行負載的程序進行測試。在《Battlefield 6》的 Full HD 負載模擬中，修改前平均為 120 至 132 FPS，1% Low 為 80 至 90。修改後估計平均幀率提升 16% 至 22%，1% Low 提升約 33%；《Black Ops 6》的模擬結果相近（正負 2%）。修改後，在 Linux 上以 Full HD 模擬執行《CS2》負載（並非遊戲本身），結果達到 800 FPS。作為對照，在 Windows 上以 740p 執行時約為 600 多 FPS。兩者的作業系統與解析度不同，因此比較僅供參考。《Minecraft》的效能則大幅提升 46%，因為它非常依賴 CPU，而驅動程式的一部分讓 CPU 即使在遊戲中也能把工作分配到多個核心（Multi-core）。所有遊戲數據皆憑記憶提供，並未作為正式量測紀錄保存。',
   driverLangH: '使用語言',
   driverBack: '返回未來專案'
 };
@@ -222,5 +220,5 @@ const workflowTextZh = {
   'workflows/unified_webhook_input.json': { name: '統一網頁通知中樞 (Webhook Notification Hub)', description: '接收並分類網站通知（訊息、訂單、錯誤與成功事件），立即送到指定的 Telegram 頻道。' },
   'workflows/ai_lead_generator.json': { name: '潛在客戶開發與陌生開發信 (Gemini + GPT-4)', description: '在本機蒐集公司資料、用 Gemini 擷取電子郵件，並透過 GPT-4 寄送行銷信件的完整系統。' },
   'workflows/google_sheets_task_agent.json': { name: '智慧任務管理代理 (Google Sheets + GPT-4o)', description: '互動式 AI 代理，理解指令後在 Google Sheets 中新增、更新與刪除任務清單。' },
-  'workflows/telegram_gmail_assistant.json': { name: 'Telegram 郵件助理代理', description: '智慧助理，可直接在 Telegram 中用 Gemini 撰寫、審閱、存為草稿並寄出電子郵件。' },
+  'workflows/telegram_gmail_assistant.json': { name: 'Telegram 郵件助理代理', description: '智慧助理，可直接在 Telegram 中用 Gemini 撰寫、審閱、存為草稿並寄出電子郵件。' }
 };
