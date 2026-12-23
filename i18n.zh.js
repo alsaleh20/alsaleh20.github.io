@@ -194,7 +194,7 @@ translations['zh-TW'] = {
   nameZO1: 'ZO1 學院',
   driverMoreBtn: '專案故事與實驗',
   driverSummary: '兩家不同廠商的顯示卡，像一個團隊一起工作。',
-  driverName: '暫定名稱：AMNVIDIA',
+  driverName: '暫定名稱：AMIDIA',
   driverStoryH: '故事',
   driverStory: '一切從一個問題開始：為什麼 NVIDIA 和 AMD 顯示卡不能用同一個驅動程式一起工作？本專案的目標是以更高的效率同時在兩者上執行 AI。目前為早期版本，尚無法使用；可使用的版本預計兩年或更久後推出。',
   driverSetupH: '測試硬體',

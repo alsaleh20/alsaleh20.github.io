@@ -508,7 +508,7 @@ Object.assign(translations.en, {
 Object.assign(translations.ar, {
   driverMoreBtn: 'قصة المشروع والتجارب',
   driverSummary: 'كرتان من شركتين مختلفتين يشتغلان كأنهما فريق واحد.',
-  driverName: 'الاسم الأولي: <bdi>AMNVIDIA</bdi>',
+  driverName: 'الاسم الأولي: <bdi>AMIDIA</bdi>',
   driverStoryH: 'القصة',
   driverStory: 'الفكرة بدأت من سؤال: ليش ما يشتغل كرت NVIDIA وكرت AMD مع بعض بدرايفر واحد؟ المشروع هدفه تشغيل الذكاء الاصطناعي على الاثنين معاً بكفاءة أعلى. النسخة الحالية أولية وغير قابلة للاستخدام، والمتوقع أن تجهز نسخة قابلة للاستخدام خلال سنتين أو أكثر.',
   driverSetupH: 'عتاد التجربة',
@@ -529,7 +529,7 @@ Object.assign(translations.ar, {
 Object.assign(translations.en, {
   driverMoreBtn: 'Project story and experiments',
   driverSummary: 'Two GPUs from two different makers working as one team.',
-  driverName: 'Working name: AMNVIDIA',
+  driverName: 'Working name: AMIDIA',
   driverStoryH: 'The story',
   driverStory: 'It started with a question: why can’t an NVIDIA card and an AMD card work together under one driver? The goal is to run AI on both at once with higher efficiency. The current version is early and not usable; a usable one is expected in two years or more.',
   driverSetupH: 'Test hardware',
