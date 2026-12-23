@@ -253,7 +253,7 @@ Object.assign(translations.ar, {
   startupDesc: "GLTCH فريق صغير <strong>Agentic Media-Tech Heavy</strong>: إعلام بحجم كبير يقوم على تقنية ثقيلة ووكلاء ذكاء اصطناعي. نعمل مع عملائنا اليوم، وما زلنا نبني المزيد.",
   pillarAgentic: '<li>وكلاء AI ينتجون المحتوى</li><li>نشر وإدارة آلية للحسابات</li><li>نؤتمت حياتك وعملك</li>',
   pillarMedia: '<li>ندير الميديا ونخلّيك تنتشر بشكل فيروسي</li><li>نصمّم الميديا تبعتك لتوصل لعملائك</li><li>نصوّر ونخرج البثوث</li><li>إنتاج إبداعي</li>',
-  pillarTech: '<li>عندنا داتا سنتر</li><li>نبرمج لك شيئاً خارجاً عن المألوف</li><li>نهكّر ونصلّح</li><li>نحميك</li><li>بنية تقنية للإعلام</li>',
+  pillarTech: '<li>نبرمج لك شيئاً خارجاً عن المألوف</li><li>نهكّر ونصلّح</li><li>نحميك</li><li>بنية تقنية للإعلام</li>',
   startupRole: "المؤسس",
   navAbout: "نبذة",
   navServices: "الخدمات",
@@ -282,7 +282,7 @@ Object.assign(translations.en, {
   startupDesc: "GLTCH is a small <strong>agentic, media-tech heavy</strong> team: high-volume media built on heavy technology and AI agents. We work with clients today and are still building more.",
   pillarAgentic: '<li>AI agents that produce content</li><li>Automated publishing and account management</li><li>We automate your life and work</li>',
   pillarMedia: '<li>We run your media and make you go viral</li><li>We design your media so it reaches your clients</li><li>We shoot and direct live streams</li><li>Creative production</li>',
-  pillarTech: '<li>Our own data center</li><li>We build software out of the ordinary</li><li>We hack and we fix</li><li>We protect you</li><li>Technical infrastructure for media</li>',
+  pillarTech: '<li>We build software out of the ordinary</li><li>We hack and we fix</li><li>We protect you</li><li>Technical infrastructure for media</li>',
   startupRole: "Founder",
   navAbout: "About",
   navServices: "Services",
@@ -439,6 +439,24 @@ Object.assign(translations.en, {
   gltchStep4D: "We handle day-to-day operation, monitor it, and protect what we built."
 });
 
+/* Future projects section */
+Object.assign(translations.ar, {
+  navFuture: "مستقبلاً",
+  futureTitle: "مشاريع مستقبلية",
+  futureKicker: "قيد العمل: نسخة أولية غير قابلة للاستخدام بعد",
+  futureDriverT: "تعريف (Driver) موحّد لـ NVIDIA و AMD",
+  futureDriverD: "درايفر واحد يشغّل كروت NVIDIA و AMD مع بعض، لتشغيل الذكاء الاصطناعي عليها بكفاءة أعلى. يوجد منه نسخة أولية غير قابلة للاستخدام بعد، والعمل عليه مستمر. المتوقع أن تجهز نسخة قابلة للاستخدام خلال سنتين أو أكثر. اللغات المستخدمة: CUDA و Rust و Assembly."
+});
+
+/* Future projects section */
+Object.assign(translations.en, {
+  navFuture: "Future",
+  futureTitle: "Future Projects",
+  futureKicker: "In progress: an early version, not usable yet",
+  futureDriverT: "A unified driver for NVIDIA and AMD",
+  futureDriverD: "One driver that runs NVIDIA and AMD GPUs together, to run AI on them with higher efficiency. There is an early version that is not usable yet, and work continues. A usable version is expected in two years or more. Languages used: CUDA, Rust and Assembly."
+});
+
 /* SuperAuto section */
 Object.assign(translations.ar, {
   superautoTitle: "سوبر أوتو: منصة أتمتة مخصصة",
@@ -465,6 +483,32 @@ Object.assign(translations.en, {
   superautoF3D: "We design it to run steadily and to scale as your work grows."
 });
 
+Object.assign(translations.ar, {
+  linkKhamsat: 'خمسات',
+  linkMostaql: 'مستقل',
+  linkBaaeed: 'بعيد',
+  linkHsoub: 'أكاديمية حسوب',
+  optPhone1: 'واتساب 1: 0775858328',
+  optPhone2: 'واتساب 2: 0779511729',
+  nameSaltTime: 'السلط تايم',
+  nameZO1: 'ZO1 - الأكاديمية'
+});
+
+Object.assign(translations.en, {
+  linkKhamsat: 'Khamsat',
+  linkMostaql: 'Mostaql',
+  linkBaaeed: 'Baaeed',
+  linkHsoub: 'Hsoub Academy',
+  optPhone1: 'WhatsApp 1: 0775858328',
+  optPhone2: 'WhatsApp 2: 0779511729',
+  nameSaltTime: 'Salt Time',
+  nameZO1: 'ZO1 Academy'
+});
+
+// First visit from a Chinese-language browser starts in Traditional Chinese
+if (!localStorage.getItem('portfolio_lang') && /^zh/i.test(navigator.language || '')) {
+  localStorage.setItem('portfolio_lang', 'zh-TW');
+}
 let currentLang = localStorage.getItem('portfolio_lang') || 'ar';
 
 function setLanguage(lang) {
@@ -503,18 +547,16 @@ function setLanguage(lang) {
     }
   });
 
-  // Update switcher button label if exists
-  const langToggleBtn = document.getElementById('lang-toggle-btn');
-  if (langToggleBtn) {
-    langToggleBtn.innerHTML = lang === 'ar' ? '🌐 English' : '🌐 عربي';
+  const langSelect = document.getElementById('lang-select');
+  if (langSelect) {
+    langSelect.value = lang;
   }
 }
 
-function toggleLanguage() {
-  const newLang = currentLang === 'ar' ? 'en' : 'ar';
-  setLanguage(newLang);
+function changeLanguage(lang) {
+  setLanguage(lang);
   // Trigger custom event so page scripts can re-render dynamic content if needed
-  window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: newLang } }));
+  window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: currentLang } }));
 }
 
 // Auto initialize on DOM ready

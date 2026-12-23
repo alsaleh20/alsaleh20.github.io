@@ -40,12 +40,17 @@
         <li><a href="#services" data-i18n="navServices">الخدمات</a></li>
         <li><a href="#shifa">Shifa</a></li>
         <li><a href="#superauto">SuperAuto</a></li>
+        <li><a href="#future" data-i18n="navFuture">مستقبلاً</a></li>
         <li><a href="#projects" data-i18n="navProjects">المشاريع</a></li>
         <li><a href="#terminal" data-i18n="navTerminal">التيرمينال</a></li>
         <li><a href="#contact" data-i18n="navContact">تواصل</a></li>
       </ul>
-      <button id="lang-toggle-btn" onclick="toggleLanguage()" class="lang-switcher-btn"
-        title="تغيير اللغة / Switch Language">🌐 English</button>
+      <select id="lang-select" class="lang-switcher-btn" onchange="changeLanguage(this.value)"
+        aria-label="Language / اللغة / 語言">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="zh-TW">繁體中文（台灣）</option>
+      </select>
     </div>
   </header>
 
@@ -159,7 +164,7 @@
             </article>
             <article class="pillar tone-lime">
               <h3 class="mono" dir="ltr">TECH-HEAVY</h3>
-              <ul data-i18n="pillarTech"><li>عندنا داتا سنتر</li><li>نبرمج لك شيئاً خارجاً عن المألوف</li><li>نهكّر ونصلّح</li><li>نحميك</li><li>بنية تقنية للإعلام</li></ul>
+              <ul data-i18n="pillarTech"><li>نبرمج لك شيئاً خارجاً عن المألوف</li><li>نهكّر ونصلّح</li><li>نحميك</li><li>بنية تقنية للإعلام</li></ul>
             </article>
           </div>
         </div>
@@ -279,6 +284,17 @@
         </div>
       </section>
 
+      <section class="section reveal" id="future">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="futureTitle">مشاريع مستقبلية</h2>
+        </header>
+        <div class="panel story tone-lime">
+          <span class="mono story-kicker" data-i18n="futureKicker">قيد العمل: نسخة أولية غير قابلة للاستخدام بعد</span>
+          <h3 class="project-title" data-i18n="futureDriverT">تعريف (Driver) موحّد لـ NVIDIA و AMD</h3>
+          <p class="about-text" data-i18n="futureDriverD">درايفر واحد يشغّل كروت NVIDIA و AMD مع بعض، لتشغيل الذكاء الاصطناعي عليها بكفاءة أعلى. يوجد منه نسخة أولية غير قابلة للاستخدام بعد، والعمل عليه مستمر. المتوقع أن تجهز نسخة قابلة للاستخدام خلال سنتين أو أكثر. اللغات المستخدمة: CUDA و Rust و Assembly.</p>
+        </div>
+      </section>
+
       <section class="section reveal" id="projects">
         <header class="section-head">
           <h2 class="section-title" data-i18n="githubTitle">مشاريعي على GitHub</h2>
@@ -303,7 +319,7 @@
             </div>
           </article>
           <article class="project-card">
-            <h3 class="project-title"><a href="https://ashrafaldbas.com/" target="_blank" rel="noopener noreferrer">السلط تايم</a></h3>
+            <h3 class="project-title"><a href="https://ashrafaldbas.com/" target="_blank" rel="noopener noreferrer" data-i18n="nameSaltTime">السلط تايم</a></h3>
             <p class="project-desc" data-i18n="descSaltTime">موقع إخباري مخصص لنشر أخبار مدينة السلط والمملكة الأردنية الهاشمية.</p>
             <div class="project-meta">
               <span class="project-lang"><span class="lang-dot is-live"></span>Website</span>
@@ -409,7 +425,7 @@
             </div>
           </article>
           <article class="project-card">
-            <h3 class="project-title"><a href="pro_frontends/ZO1/index.html" target="_blank" rel="noopener noreferrer">ZO1 - الأكاديمية</a></h3>
+            <h3 class="project-title"><a href="pro_frontends/ZO1/index.html" target="_blank" rel="noopener noreferrer" data-i18n="nameZO1">ZO1 - الأكاديمية</a></h3>
             <p class="project-desc" data-i18n="descZO1">تصميم واجهة المنصة التعليمية والأكاديمية.</p>
             <div class="project-meta">
               <span class="project-lang"><span class="lang-dot is-live"></span>HTML/CSS/JS</span>
@@ -473,10 +489,10 @@
         <nav class="links">
           <a class="link" href="https://github.com/alsaleh20" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
           <a class="link" href="https://www.linkedin.com/in/alsaleh-hyari-b2b5b5392/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a>
-          <a class="link" href="https://khamsat.com/user/alsaleh20" target="_blank" rel="noopener noreferrer"><i class="fas fa-briefcase" aria-hidden="true"></i>خمسات</a>
-          <a class="link" href="https://mostaql.com/u/k_alsaleh20" target="_blank" rel="noopener noreferrer"><i class="fas fa-laptop-code" aria-hidden="true"></i>مستقل</a>
-          <a class="link" href="https://baaeed.com/u/alsaleh20" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i>بعيد</a>
-          <a class="link" href="https://academy.hsoub.com/profile/4433240-alsaleh-hiary/" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap" aria-hidden="true"></i>أكاديمية حسوب</a>
+          <a class="link" href="https://khamsat.com/user/alsaleh20" target="_blank" rel="noopener noreferrer"><i class="fas fa-briefcase" aria-hidden="true"></i><span data-i18n="linkKhamsat">خمسات</span></a>
+          <a class="link" href="https://mostaql.com/u/k_alsaleh20" target="_blank" rel="noopener noreferrer"><i class="fas fa-laptop-code" aria-hidden="true"></i><span data-i18n="linkMostaql">مستقل</span></a>
+          <a class="link" href="https://baaeed.com/u/alsaleh20" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i><span data-i18n="linkBaaeed">بعيد</span></a>
+          <a class="link" href="https://academy.hsoub.com/profile/4433240-alsaleh-hiary/" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span data-i18n="linkHsoub">أكاديمية حسوب</span></a>
           <a class="link" href="https://unicoders.co/profile/alsaleh20" target="_blank" rel="noopener noreferrer"><i class="fas fa-code" aria-hidden="true"></i>Unicoders</a>
           <a class="link" href="https://instagram.com/k_alsaleh20_" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i>Instagram</a>
           <a class="link" href="https://x.com/k_alsaleh20" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter" aria-hidden="true"></i>X (Twitter)</a>
@@ -519,8 +535,8 @@
           <div class="inquiry-group">
             <label for="wa-phone-choice" data-i18n="waPhoneLabel">الرقم المفصل للتواصل:</label>
             <select id="wa-phone-choice" class="inquiry-select">
-              <option value="962775858328">واتساب 1: 0775858328</option>
-              <option value="962779511729">واتساب 2: 0779511729</option>
+              <option value="962775858328" data-i18n="optPhone1">واتساب 1: 0775858328</option>
+              <option value="962779511729" data-i18n="optPhone2">واتساب 2: 0779511729</option>
             </select>
           </div>
 
@@ -644,6 +660,7 @@
 
   <!-- كود الجافا سكربت الخارجي -->
   <script src="i18n.js"></script>
+  <script src="i18n.zh.js"></script>
   <script src="script.js"></script>
   <script src="fx.js"></script>
 </body>
