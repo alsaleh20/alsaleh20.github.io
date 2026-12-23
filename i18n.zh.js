@@ -197,7 +197,7 @@ translations['zh-TW'] = {
   driverStoryH: '故事',
   driverStory: '一切從一個問題開始：為什麼 NVIDIA 和 AMD 顯示卡不能用同一個驅動程式一起工作？本專案的目標是以更高的效率同時在兩者上執行 AI。目前為早期版本，尚無法使用；可使用的版本預計兩年或更久後推出。',
   driverSetupH: '測試硬體',
-  driverSetup: '<li><strong>AMD：</strong>Radeon RX 5700 XT，8 GB。</li><li><strong>NVIDIA：</strong>GeForce RTX 3060，8 GB。</li><li><strong>兩張卡記憶體合計：</strong>16 GB。</li>',
+  driverSetup: '<li><strong>AMD：</strong>Radeon RX 5700 XT，8 GB。</li><li><strong>NVIDIA：</strong>GeForce RTX 3060，8 GB。</li><li><strong>兩張卡記憶體合計：</strong>16 GB。</li><li><strong>測試使用的模型：</strong>Gemma 4 12B（約 120 億參數）。</li>',
   driverP2pH: '實驗一：兩張卡直接通訊',
   driverP2p: '透過主機板的控制器，兩張卡可自動交換資料，不需經過 CPU。初步結果：推論速度提升 12%，但由於專案仍在起步階段，運作尚不穩定。',
   driverChartH: '推論速度（相對值）',
