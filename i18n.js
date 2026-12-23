@@ -445,7 +445,7 @@ Object.assign(translations.ar, {
   futureTitle: "مشاريع مستقبلية",
   futureKicker: "قيد العمل: تجارب أولية، وغير مستقر بعد",
   futureDriverT: "تعريف (Driver) موحّد لـ NVIDIA و AMD",
-  futureDriverD: "درايفر واحد يشغّل كروت NVIDIA و AMD مع بعض، لتشغيل الذكاء الاصطناعي عليها بكفاءة أعلى. أول تجربة على RX 5700 XT و RTX 3060 أعطت زيادة أولية بسرعة الاستدلال بين 12% و30% حسب النموذج."
+  futureDriverD: "درايفر واحد يشغّل كروت NVIDIA و AMD مع بعض، لتشغيل الذكاء الاصطناعي عليها بكفاءة أعلى. التقديرات الأولية من محاكاة على RX 5700 XT و RTX 3060 تشير لزيادة بسرعة الاستدلال بين 12% و30% حسب النموذج."
 });
 
 /* Future projects section */
@@ -454,7 +454,7 @@ Object.assign(translations.en, {
   futureTitle: "Future Projects",
   futureKicker: "In progress: early experiments, not stable yet",
   futureDriverT: "A unified driver for NVIDIA and AMD",
-  futureDriverD: "One driver that runs NVIDIA and AMD GPUs together, to run AI on them with higher efficiency. A first test on an RX 5700 XT and an RTX 3060 showed a preliminary 12% to 30% gain in inference speed, depending on the model."
+  futureDriverD: "One driver that runs NVIDIA and AMD GPUs together, to run AI on them with higher efficiency. Early simulation estimates for an RX 5700 XT and an RTX 3060 point to a 12% to 30% gain in inference speed, depending on the model."
 });
 
 /* SuperAuto section */
@@ -517,14 +517,14 @@ Object.assign(translations.ar, {
   driverSetupH: 'عتاد التجربة',
   driverSetup: '<li><strong>AMD:</strong> Radeon RX 5700 XT بذاكرة 8 جيجا.</li><li><strong>NVIDIA:</strong> GeForce RTX 3060 بذاكرة 8 جيجا.</li><li><strong>مجموع ذاكرة الكرتين:</strong> 16 جيجا.</li><li><strong>النموذج المستخدم بالتجربة:</strong> Gemma 4 12B (حوالي 12 مليار بارامتر).</li><li><strong>نموذج ثانٍ:</strong> Qwen2.5-Coder 7B (حوالي 7 مليار بارامتر).</li>',
   driverP2pH: 'التجربة 1: تواصل مباشر بين الكرتين',
-  driverP2p: 'من خلال كنترولر اللوحة الأم، صار الكرتان يتبادلان البيانات تلقائياً دون إرسالها إلى المعالج. النتيجة الأولية: سرعة الاستدلال زادت 12% على Gemma 4، وبين 25% و30% على Qwen2.5-Coder 7B، لكن التشغيل غير مستقر لأن المشروع في أوله.',
+  driverP2p: 'من خلال كنترولر اللوحة الأم، صار الكرتان يتبادلان البيانات تلقائياً دون إرسالها إلى المعالج. النتيجة التقديرية من محاكاة: سرعة الاستدلال زادت 12% على Gemma 4، وبين 25% و30% على Qwen2.5-Coder 7B، لكن التشغيل غير مستقر لأن المشروع في أوله.',
   driverChartH: 'سرعة الاستدلال (نسبية)',
   driverBarBase: 'البيانات تمر عبر المعالج',
   driverBarP2p: 'Gemma 4 12B: تواصل مباشر',
   driverBarQwen: 'Qwen2.5-Coder 7B: تواصل مباشر',
-  driverChartNote: 'قياس أولي من نسخة غير مستقرة. القيم نسبية: 100 هي سرعة كل نموذج دون التواصل المباشر، والجزء الباهت هو مدى النتيجة (125 إلى 130).',
+  driverChartNote: 'أرقام تقديرية من محاكاة، لنسخة غير مستقرة. القيم نسبية: 100 هي سرعة كل نموذج دون التواصل المباشر، والجزء الباهت هو مدى النتيجة (125 إلى 130).',
   driverCudaH: 'التجربة 2: CUDA على كرت AMD',
-  driverCuda: 'في تجارب أولية، قدرت أطبّق فكرة أنوية CUDA (CUDA Cores) على كروت AMD: كتبت بلغة Rust مكتبات خاصة فيّ، بتشتغل بطريقة مشابهة لمكتبات CUDA (مش إعادة كتابة لمكتبات CUDA نفسها)، وبتخلي كرت AMD يفهم مكتبات CUDA ومكتباتي. واشتغل الكود بشكل أصلي (Native) على كرت RX 5700 XT، والكرت لحاله أعطى زيادة 16% بسرعة الاستدلال. ومكتباتي أعطت بشكل أولي 22% زيادة في الأداء الخام، وبتقوّي أداء الكرت العام حتى بالألعاب: في Battlefield 6 على Full HD، كان الأداء الأصلي قبل التعديل بمتوسط 120 إلى 132 إطار بالثانية، وأدنى 1% (1% Low) بين 80 و90. وبعد التعديلات على الدرايفر، على إعدادات متوسطة، زاد المتوسط من 16% إلى 22%، وأدنى 1% حوالي 33%. وجرّبت على Call of Duty وكانت الزيادة قريبة (زائد أو ناقص 2%). أما Minecraft فقفز أداؤها 46%، لأنها بتعتمد كثير على المعالج، وجزء من الدرايفر بيخلّي المعالج يوزّع الشغل على أكثر من نواة (Multi-core) حتى مع الألعاب. كل أرقام الألعاب من الذاكرة، ما تم تسجيلها كقياسات موثّقة.',
+  driverCuda: 'في تجارب أولية، قدرت أطبّق فكرة أنوية CUDA (CUDA Cores) على كروت AMD: كتبت بلغة Rust مكتبات خاصة فيّ، بتشتغل بطريقة مشابهة لمكتبات CUDA (مش إعادة كتابة لمكتبات CUDA نفسها)، وبتخلي كرت AMD يفهم مكتبات CUDA ومكتباتي. واشتغل الكود بشكل أصلي (Native) على كرت RX 5700 XT، وبالمحاكاة، الكرت لحاله أعطى زيادة تقديرية 16% بسرعة الاستدلال. ومكتباتي أعطت تقديرياً 22% زيادة في الأداء الخام، وبتقوّي أداء الكرت العام حتى بالألعاب: في Battlefield 6 على Full HD، كان الأداء الأصلي قبل التعديل بمتوسط 120 إلى 132 إطار بالثانية، وأدنى 1% (1% Low) بين 80 و90. وبعد التعديلات على الدرايفر، على إعدادات متوسطة، زاد المتوسط من 16% إلى 22%، وأدنى 1% حوالي 33%. وجرّبت على Call of Duty وكانت الزيادة قريبة (زائد أو ناقص 2%). أما Minecraft فقفز أداؤها 46%، لأنها بتعتمد كثير على المعالج، وجزء من الدرايفر بيخلّي المعالج يوزّع الشغل على أكثر من نواة (Multi-core) حتى مع الألعاب. كل أرقام الألعاب من الذاكرة، ما تم تسجيلها كقياسات موثّقة.',
   driverLangH: 'اللغات المستخدمة',
   driverBack: 'عودة إلى المشاريع المستقبلية'
 });
@@ -541,14 +541,14 @@ Object.assign(translations.en, {
   driverSetupH: 'Test hardware',
   driverSetup: '<li><strong>AMD:</strong> Radeon RX 5700 XT, 8 GB.</li><li><strong>NVIDIA:</strong> GeForce RTX 3060, 8 GB.</li><li><strong>Combined GPU memory:</strong> 16 GB.</li><li><strong>Model used in the test:</strong> Gemma 4 12B (about 12 billion parameters).</li><li><strong>Second model:</strong> Qwen2.5-Coder 7B (about 7 billion parameters).</li>',
   driverP2pH: 'Experiment 1: the two cards talking directly',
-  driverP2p: 'Using the motherboard’s controller, the two cards exchange data automatically without sending it through the CPU. Early result: inference got 12% faster on Gemma 4 and 25% to 30% faster on Qwen2.5-Coder 7B, but it is not stable yet because the project is at its start.',
+  driverP2p: 'Using the motherboard’s controller, the two cards exchange data automatically without sending it through the CPU. Estimated result from simulation: inference got 12% faster on Gemma 4 and 25% to 30% faster on Qwen2.5-Coder 7B, but it is not stable yet because the project is at its start.',
   driverChartH: 'Inference speed (relative)',
   driverBarBase: 'Data goes through the CPU',
   driverBarP2p: 'Gemma 4 12B: direct card-to-card',
   driverBarQwen: 'Qwen2.5-Coder 7B: direct card-to-card',
-  driverChartNote: 'A preliminary measurement from an unstable version. Values are relative: 100 is each model’s speed without direct communication, and the faded part is the range of results (125 to 130).',
+  driverChartNote: 'Estimates from simulation, for an unstable version. Values are relative: 100 is each model’s speed without direct communication, and the faded part is the range of results (125 to 130).',
   driverCudaH: 'Experiment 2: CUDA on an AMD card',
-  driverCuda: 'In early experiments, I applied the idea of CUDA cores to AMD cards: I wrote my own libraries in Rust that work in a way similar to the CUDA libraries (not a rewrite of the CUDA libraries themselves) and let the AMD card understand both CUDA libraries and mine. The code ran natively on the RX 5700 XT, and that card on its own showed a 16% gain in inference speed. In early results my libraries added 22% in raw performance, making the card stronger overall, including in games: in Battlefield 6 at Full HD, the original performance before the changes averaged 120 to 132 FPS, with 1% lows of 80 to 90. After the driver changes, on medium settings, the average rose 16% to 22% and the 1% lows about 33%. I also tried Call of Duty, where the gain was similar (plus or minus 2%). Minecraft jumped 46%, because it depends heavily on the CPU and part of the driver makes the CPU spread the work across several cores, even in games. All game figures are from memory; they were not recorded as measurements.',
+  driverCuda: 'In early experiments, I applied the idea of CUDA cores to AMD cards: I wrote my own libraries in Rust that work in a way similar to the CUDA libraries (not a rewrite of the CUDA libraries themselves) and let the AMD card understand both CUDA libraries and mine. The code ran natively on the RX 5700 XT, and in simulation that card on its own showed an estimated 16% gain in inference speed. My libraries added an estimated 22% in raw performance, making the card stronger overall, including in games: in Battlefield 6 at Full HD, the original performance before the changes averaged 120 to 132 FPS, with 1% lows of 80 to 90. After the driver changes, on medium settings, the average rose 16% to 22% and the 1% lows about 33%. I also tried Call of Duty, where the gain was similar (plus or minus 2%). Minecraft jumped 46%, because it depends heavily on the CPU and part of the driver makes the CPU spread the work across several cores, even in games. All game figures are from memory; they were not recorded as measurements.',
   driverLangH: 'Languages used',
   driverBack: 'Back to future projects'
 });
