@@ -49,69 +49,11 @@ const fallbackProjects = [
     stargazers_count: 1
   },
   {
-    name: 'n8n_master.skill',
-    html_url: 'https://github.com/alsaleh20/n8n_master.skill',
-    description: 'حزمة المهارات المتقدمة لبناء وأتمتة سيناريوهات وسير عمليات n8n الاحترافية.',
-    language: 'n8n',
-    stargazers_count: 1
-  },
-  {
     name: 'PayFlow',
     html_url: 'https://github.com/alsaleh20/PayFlow',
     description: 'مشروع PayFlow AR المتخصص في إدارة وتسهيل عمليات الدفع والتدفق المالي.',
     language: 'PHP',
     stargazers_count: 1
-  }
-];
-
-const fallbackWorkflows = [
-  {
-    id: '1',
-    name: 'معالجة حضور الطلاب (Ollama + n8n)',
-    description: 'أتمتة ذكية تستخدم نموذج Ollama لمعالجة بيانات حضور الطلاب وإرسال تقرير فوري عبر تليجرام.',
-    fileUrl: 'workflows/student_attendance.json',
-    active: true,
-    updatedAt: new Date().toISOString()
-  },
-  {
-    id: '2',
-    name: 'تجميع ونشر الأخبار تلقائياً على Telegram',
-    description: 'سير عمل يقوم بسحب الأخبار من قنوات تليجرام متعددة، تنظيف النصوص برمجياً، وإعادة نشرها تلقائياً.',
-    fileUrl: 'workflows/telegram_news_aggregator.json',
-    active: true,
-    updatedAt: new Date().toISOString()
-  },
-  {
-    id: '3',
-    name: 'بوابة إشعارات الويب الموحدة (Webhook Notification Hub)',
-    description: 'نظام موحد لاستقبال وتصنيف إشعارات الموقع الإلكتروني (الرسائل، الطلبات، الأخطاء، والنجاحات) وإرسالها فوراً إلى قنوات تليجرام المحددة.',
-    fileUrl: 'workflows/unified_webhook_input.json',
-    active: true,
-    updatedAt: new Date().toISOString()
-  },
-  {
-    id: '4',
-    name: 'توليد العملاء والبريد البارد (Gemini + GPT-4)',
-    description: 'منظومة متكاملة لجمع بيانات الشركات محلياً، استخراج البريد الإلكتروني باستخدام Gemini، وإرسال بريد تسويقي عبر GPT-4.',
-    fileUrl: 'workflows/ai_lead_generator.json',
-    active: true,
-    updatedAt: new Date().toISOString()
-  },
-  {
-    id: '5',
-    name: 'وكيل إدارة المهام الذكي (Google Sheets + GPT-4o)',
-    description: 'وكيل ذكاء اصطناعي تفاعلي (AI Agent) يدير قائمة المهام داخل Google Sheets بالكامل من خلال فهم الأوامر وإضافتها وتحديثها وحذفها.',
-    fileUrl: 'workflows/google_sheets_task_agent.json',
-    active: true,
-    updatedAt: new Date().toISOString()
-  },
-  {
-    id: '6',
-    name: 'مساعد البريد عبر تليجرام (Telegram Gmail Assistant Agent)',
-    description: 'مساعد ذكي يتيح صياغة، ومراجعة، وحفظ الإيميلات كمسودات، وإرسالها مباشرة من تليجرام باستخدام Gemini.',
-    fileUrl: 'workflows/telegram_gmail_assistant.json',
-    active: true,
-    updatedAt: new Date().toISOString()
   }
 ];
 
@@ -121,7 +63,7 @@ function renderProjects(repos) {
 
   const currentLang = localStorage.getItem('portfolio_lang') || 'ar';
   const hiddenRepos = ['alsaleh20.github.io'];
-  const filteredRepos = repos.filter(repo => !repo.fork && !hiddenRepos.includes((repo.name || '').toLowerCase()));
+  const filteredRepos = repos.filter(repo => !repo.fork && !/n8n/i.test(`${repo.name} ${repo.description || ''}`) && !hiddenRepos.includes((repo.name || '').toLowerCase()));
 
   if (filteredRepos.length === 0) {
     container.innerHTML = `<p class="no-projects">${currentLang === 'en' ? 'No public projects found.' : 'لا توجد مشاريع عامة حالياً.'}</p>`;
@@ -153,58 +95,10 @@ function renderProjects(repos) {
   });
 }
 
-function renderWorkflows(workflows) {
-  const container = document.getElementById('n8n-container');
-  if (!container) return;
-
-  const currentLang = localStorage.getItem('portfolio_lang') || 'ar';
-
-  if (workflows.length === 0) {
-    container.innerHTML = `<p class="no-projects">${currentLang === 'en' ? 'No active automations found.' : 'لا توجد أتمتة نشطة حالياً.'}</p>`;
-    return;
-  }
-
-  container.innerHTML = '';
-  workflows.forEach(flow => {
-    const card = document.createElement('div');
-    card.className = 'project-card';
-
-    const safeTitle = escapeHTML(flow.name);
-    const fallbackDesc = currentLang === 'en' ? 'Active workflow automation ready for n8n execution.' : 'أتمتة سير عمل نشطة وجاهزة للاستخدام في منصة n8n.';
-    const safeDesc = escapeHTML(flow.description || fallbackDesc);
-    const formattedDate = new Date(flow.updatedAt).toLocaleDateString(currentLang === 'en' ? 'en-US' : 'ar-JO', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    });
-    const fileUrl = flow.fileUrl ? escapeHTML(flow.fileUrl) : null;
-    const activeLabel = flow.active ? (currentLang === 'en' ? 'Active' : 'نشط') : (currentLang === 'en' ? 'Inactive' : 'غير نشط');
-    const downloadLabel = currentLang === 'en' ? '📥 Download JSON' : '📥 تحميل JSON';
-
-    card.innerHTML = `
-      <h3 class="project-title" style="color: var(--white); margin-bottom: 0.5rem;">
-        ${safeTitle}
-      </h3>
-      <p class="project-desc">${safeDesc}</p>
-      <div class="project-meta" style="margin-top: 0.75rem;">
-        <span class="project-lang">
-          <span class="lang-dot is-live"></span>
-          ${activeLabel}
-        </span>
-        ${fileUrl ? `<a href="${fileUrl}" download class="project-download">${downloadLabel}</a>` : ''}
-        <span class="project-stars" style="margin-left: 0.5rem;">📅 ${formattedDate}</span>
-      </div>
-    `;
-    container.appendChild(card);
-  });
-}
-
 window.addEventListener('languageChanged', () => {
   try {
     const cachedRepos = localStorage.getItem('alsaleh20_repos_cache');
     if (cachedRepos) renderProjects(JSON.parse(cachedRepos));
-    const cachedFlows = localStorage.getItem('n8n_workflows_cache');
-    if (cachedFlows) renderWorkflows(JSON.parse(cachedFlows));
   } catch (e) { }
 });
 
@@ -255,38 +149,6 @@ async function fetchProjects() {
   }
 
   renderProjects(fallbackProjects);
-}
-
-async function fetchN8NWorkflows() {
-  const webhookUrl = 'https://nonapplicatory-hitchier-tu.ngrok-free.dev/webhook/get-latest-automations';
-
-  try {
-    const cachedData = localStorage.getItem('n8n_workflows_cache');
-    if (cachedData) {
-      const parsed = JSON.parse(cachedData);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        renderWorkflows(parsed);
-      }
-    }
-  } catch (e) {
-    console.warn('n8n Cache read error:', e);
-  }
-
-  try {
-    const response = await fetch(webhookUrl);
-    if (response.ok) {
-      const workflows = await response.json();
-      if (Array.isArray(workflows) && workflows.length > 0) {
-        localStorage.setItem('n8n_workflows_cache', JSON.stringify(workflows));
-        renderWorkflows(workflows);
-        return;
-      }
-    }
-  } catch (error) {
-    console.warn('Failed to fetch from n8n webhook, using fallback workflows', error);
-  }
-
-  renderWorkflows(fallbackWorkflows);
 }
 
 function escapeHTML(str) {
@@ -438,7 +300,7 @@ function executeCommand(cmd) {
             '  projects      - عرض أهم المشاريع والمستودعات\n' +
             '  skills        - المهارات التقنية ومستواها\n' +
             '  about         - معلومات عن الصالح الحياري\n' +
-            '  gltch         - ⚡ عن GLTCH، شركتي الناشئة\n' +
+            '  gltch         - ⚡ عن GLTCH، فريقنا الصغير\n' +
             '  contact       - الخيارات: -wa, -git, -link, -mail\n' +
             '  clear         - مسح شاشة التيرمينال');
         } else {
@@ -447,7 +309,7 @@ function executeCommand(cmd) {
             '  projects      - Show key portfolio projects & repositories\n' +
             '  skills        - List technical skills and proficiency\n' +
             '  about         - Show information about Alsaleh Al-Hayari\n' +
-            '  gltch         - ⚡ About GLTCH, my startup\n' +
+            '  gltch         - ⚡ About GLTCH, our small team\n' +
             '  contact       - Options: -wa, -git, -link, -mail\n' +
             '  clear         - Clear the terminal screen');
         }
@@ -481,12 +343,12 @@ function executeCommand(cmd) {
     case 'about':
       if (currentLang === 'ar') {
         appendTerminalLine('الاسم: الصالح أحمد الحياري\n' +
-          'الدور: مدير سيرفرات وخبير أتمتة (n8n)\n' +
+          'الدور: مدير سيرفرات وخبير أتمتة\n' +
           'الموقع: السلط، الأردن\n' +
           'نبذة: أصمّم سير العمل، أنشر سيرفرات الويب، أجهّز أنظمة Linux آمنة، وأربط الـ APIs.', 'terminal-auto-dir');
       } else {
         appendTerminalLine('Name: Alsaleh Al-Hayari\n' +
-          'Role: Server Administrator & Automation Expert (n8n)\n' +
+          'Role: Server Administrator & Automation Expert\n' +
           'Location: Salt, Jordan\n' +
           'Bio: I design workflows, deploy web servers, configure secure Linux systems, and connect APIs.');
       }
@@ -500,7 +362,7 @@ function executeCommand(cmd) {
         ' ██████  ███████    ██     ██████ ██   ██', 'cli-highlight');
       appendTerminalLine('A G E N T I C  •  M E D I A  •  T E C H', 'cli-warning');
       if (currentLang === 'ar') {
-        appendTerminalLine('شركة GLTCH الناشئة: Agentic Media-Tech Heavy.\n' +
+        appendTerminalLine('فريق GLTCH الصغير: Agentic Media-Tech Heavy.\n' +
           'المؤسس: الصالح أحمد الحياري', 'terminal-auto-dir');
         appendTerminalLine('[ الوكلاء — AGENTIC ]\n' +
           '• وكلاء AI ينتجون المحتوى\n' +
@@ -519,7 +381,7 @@ function executeCommand(cmd) {
           '• بنية تقنية للإعلام', 'cli-success terminal-auto-dir');
         appendTerminalLine('اكتب contact للتواصل.', 'terminal-auto-dir');
       } else {
-        appendTerminalLine('GLTCH is an agentic, media-tech heavy startup.\n' +
+        appendTerminalLine('GLTCH is a small agentic, media-tech heavy team.\n' +
           'Founder: Alsaleh Al-Hayari');
         appendTerminalLine('[ AGENTIC ]\n' +
           '  > AI agents that produce content\n' +
@@ -542,12 +404,12 @@ function executeCommand(cmd) {
     case 'skills':
       if (currentLang === 'ar') {
         appendTerminalLine('██████████████████░░ 90%  إدارة السيرفرات\n' +
-          '████████████████████ 95%  n8n والأتمتة\n' +
+          '████████████████████ 95%  الأتمتة\n' +
           '████████████████░░░░ 85%  Linux و Bash\n' +
           '██████████████░░░░░░ 70%  واجهات الويب (HTML/JS)');
       } else {
         appendTerminalLine('[ Server Administration ]  ██████████████████ 90%\n' +
-          '[ n8n / Automations ]      ████████████████████ 95%\n' +
+          '[ Automation ]             ████████████████████ 95%\n' +
           '[ Linux / Bash Scripting ] ████████████████ 85%\n' +
           '[ Frontend Web (HTML/JS) ] ██████████████ 70%');
       }
@@ -558,15 +420,7 @@ function executeCommand(cmd) {
         '2. Salt Time News    - Salt Time News Website (https://ashrafaldbas.com/)\n\n' +
         'GitHub Repositories:\n' +
         '3. linkedin_ai.skill  - Content creation automation for LinkedIn\n' +
-        '4. n8n_master.skill  - Advanced n8n workflow templates\n' +
-        '5. PayFlow           - Financial flow & payment management system\n\n' +
-        'n8n Workflows:\n' +
-        '6. Student Attendance Processing (Ollama + n8n)\n' +
-        '7. Telegram News Aggregator Scraper\n' +
-        '8. Unified Webhook Notifications Hub\n' +
-        '9. AI Lead Generator & Cold Outreach (Gemini + GPT-4)\n' +
-        '10. Task Management AI Agent (Google Sheets + GPT-4o)\n' +
-        '11. Telegram Gmail Assistant Agent (Gemini)\n\n' +
+        '4. PayFlow           - Financial flow & payment management system\n\n' +
         'Type "puretouch", "salttime", or "github" to open them.');
       break;
     case 'puretouch':
@@ -834,7 +688,7 @@ function showServerStatus() {
 
 function showHtopMonitor() {
   appendTerminalLine('  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND', 'cli-highlight');
-  appendTerminalLine(' 1042 n8n       20   0 1145M  284M  45M S   4.2   3.5  142:15.82 n8n-executor');
+  appendTerminalLine(' 1042 superauto 20   0 1145M  284M  45M S   4.2   3.5  142:15.82 superauto-worker');
   appendTerminalLine('  892 nginx     20   0  145M   18M  12M S   1.8   0.2   45:12.10 nginx: master');
   appendTerminalLine(' 1450 postgres  20   0  890M  142M  88M S   1.2   1.7   89:04.30 postgres: main');
   appendTerminalLine(' 1820 docker    20   0  620M   95M  34M S   0.8   1.1   12:45.00 dockerd');
@@ -845,7 +699,7 @@ function showHtopMonitor() {
 
 function showServicesStatus() {
   appendTerminalLine('⚙️  CORE SYSTEM SERVICES & CONTAINERS', 'cli-highlight');
-  appendTerminalLine('● n8n-automation.service  - n8n Workflow Automation Engine  [ACTIVE - RUNNING 🟢]', 'cli-success');
+  appendTerminalLine('● superauto.service       - SuperAuto Automation Platform   [ACTIVE - RUNNING 🟢]', 'cli-success');
   appendTerminalLine('● nginx.service           - Nginx Reverse Proxy & SSL      [ACTIVE - RUNNING 🟢]', 'cli-success');
   appendTerminalLine('● docker.service          - Docker Application Containers  [ACTIVE - RUNNING 🟢]', 'cli-success');
   appendTerminalLine('● postgresql.service      - PostgreSQL Primary Database    [ACTIVE - RUNNING 🟢]', 'cli-success');
@@ -875,10 +729,10 @@ function executePingCommand(target) {
 
 function showServerLogs() {
   const timeStr = new Date().toLocaleTimeString();
-  appendTerminalLine(`[${timeStr}] [INFO] [n8n]: Executed workflow "Telegram News Aggregator" (ID: #8492) -> SUCCESS`, 'cli-success');
+  appendTerminalLine(`[${timeStr}] [INFO] [SuperAuto]: Executed workflow "Telegram News Aggregator" (ID: #8492) -> SUCCESS`, 'cli-success');
   appendTerminalLine(`[${timeStr}] [INFO] [Nginx]: GET /api/v1/health 200 OK - 14ms`, 'cli-highlight');
-  appendTerminalLine(`[${timeStr}] [INFO] [n8n]: Webhook triggered for "Student Attendance Processing"`, 'cli-success');
-  appendTerminalLine(`[${timeStr}] [INFO] [Docker]: Container n8n-automation-hub status healthy`);
+  appendTerminalLine(`[${timeStr}] [INFO] [SuperAuto]: Webhook triggered for "Student Attendance Processing"`, 'cli-success');
+  appendTerminalLine(`[${timeStr}] [INFO] [Docker]: Container superauto-hub status healthy`);
   appendTerminalLine(`[${timeStr}] [SUCCESS] All cron automations synchronized without errors.`, 'cli-success');
 }
 
@@ -1001,9 +855,9 @@ function executeServerCLICommand(cmd) {
       appendServerCLILine('Server CLI Commands:\n' +
         '  status     - Real-time Linux server health & resources\n' +
         '  htop       - Interactive CPU & RAM process monitor\n' +
-        '  services   - Status of n8n, Nginx, Docker & PostgreSQL\n' +
+        '  services   - Status of SuperAuto, Nginx, Docker & PostgreSQL\n' +
         '  ping [host]- Check latency to websites (puretouch / salttime)\n' +
-        '  logs       - View latest n8n & server automation logs\n' +
+        '  logs       - View latest SuperAuto & server automation logs\n' +
         '  uptime     - View server running time & load averages\n' +
         '  clear      - Clear the server CLI screen\n' +
         '  exit       - Close Server CLI terminal');
@@ -1058,7 +912,7 @@ function showServerStatusCLI() {
 
 function showHtopMonitorCLI() {
   appendServerCLILine('  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND', 'cli-highlight');
-  appendServerCLILine(' 1042 n8n       20   0 1145M  284M  45M S   4.2   3.5  142:15.82 n8n-executor');
+  appendServerCLILine(' 1042 superauto 20   0 1145M  284M  45M S   4.2   3.5  142:15.82 superauto-worker');
   appendServerCLILine('  892 nginx     20   0  145M   18M  12M S   1.8   0.2   45:12.10 nginx: master');
   appendServerCLILine(' 1450 postgres  20   0  890M  142M  88M S   1.2   1.7   89:04.30 postgres: main');
   appendServerCLILine(' 1820 docker    20   0  620M   95M  34M S   0.8   1.1   12:45.00 dockerd');
@@ -1069,7 +923,7 @@ function showHtopMonitorCLI() {
 
 function showServicesStatusCLI() {
   appendServerCLILine('⚙️  CORE SYSTEM SERVICES & CONTAINERS', 'cli-highlight');
-  appendServerCLILine('● n8n-automation.service  - n8n Workflow Automation Engine  [ACTIVE - RUNNING 🟢]', 'cli-success');
+  appendServerCLILine('● superauto.service       - SuperAuto Automation Platform   [ACTIVE - RUNNING 🟢]', 'cli-success');
   appendServerCLILine('● nginx.service           - Nginx Reverse Proxy & SSL      [ACTIVE - RUNNING 🟢]', 'cli-success');
   appendServerCLILine('● docker.service          - Docker Application Containers  [ACTIVE - RUNNING 🟢]', 'cli-success');
   appendServerCLILine('● postgresql.service      - PostgreSQL Primary Database    [ACTIVE - RUNNING 🟢]', 'cli-success');
@@ -1099,10 +953,10 @@ function executePingCommandCLI(target) {
 
 function showServerLogsCLI() {
   const timeStr = new Date().toLocaleTimeString();
-  appendServerCLILine(`[${timeStr}] [INFO] [n8n]: Executed workflow "Telegram News Aggregator" (ID: #8492) -> SUCCESS`, 'cli-success');
+  appendServerCLILine(`[${timeStr}] [INFO] [SuperAuto]: Executed workflow "Telegram News Aggregator" (ID: #8492) -> SUCCESS`, 'cli-success');
   appendServerCLILine(`[${timeStr}] [INFO] [Nginx]: GET /api/v1/health 200 OK - 14ms`, 'cli-highlight');
-  appendServerCLILine(`[${timeStr}] [INFO] [n8n]: Webhook triggered for "Student Attendance Processing"`, 'cli-success');
-  appendServerCLILine(`[${timeStr}] [INFO] [Docker]: Container n8n-automation-hub status healthy`);
+  appendServerCLILine(`[${timeStr}] [INFO] [SuperAuto]: Webhook triggered for "Student Attendance Processing"`, 'cli-success');
+  appendServerCLILine(`[${timeStr}] [INFO] [Docker]: Container superauto-hub status healthy`);
   appendServerCLILine(`[${timeStr}] [SUCCESS] All cron automations synchronized without errors.`, 'cli-success');
 }
 
@@ -1234,13 +1088,13 @@ function downloadVCard() {
 VERSION:3.0
 N:الحياري;الصالح;أحمد;;
 FN:الصالح أحمد الحياري
-TITLE:خبير إدارة سيرفرات وأتمتة n8n وتطوير ويب
+TITLE:خبير إدارة سيرفرات وأتمتة وتطوير ويب
 TEL;TYPE=CELL,VOICE:+962775858328
 TEL;TYPE=CELL,VOICE:+962779511729
 EMAIL;TYPE=PREF,INTERNET:alsalehhiary@gmail.com
 URL;TYPE=WORK:https://github.com/alsaleh20
 URL:https://www.linkedin.com/in/alsaleh-hyari-b2b5b5392/
-NOTE:إدارة سيرفرات Linux | أتمتة مهام n8n | تطوير مواقع الويب
+NOTE:إدارة سيرفرات Linux | منصات أتمتة مخصصة | تطوير مواقع الويب
 END:VCARD`;
 
   const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8;' });
@@ -1282,7 +1136,6 @@ function calculateAutomationRoi() {
 
 document.addEventListener('DOMContentLoaded', () => {
   fetchProjects();
-  fetchN8NWorkflows();
   calculateAutomationRoi();
 });
 

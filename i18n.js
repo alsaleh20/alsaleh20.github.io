@@ -7,7 +7,7 @@ const translations = {
     pageTitle: "الصفحة الشخصية والمشاريع - الصالح حياري",
     name: "الصالح أحمد الحياري",
     location: "الأردن 🇯🇴",
-    bio: '"إدارة سيرفرات | أتمتة n8n | تطوير ويب"',
+    bio: '"إدارة سيرفرات | منصات أتمتة مخصصة | تطوير ويب"',
     
     // Quick Icons & vCard
     vcardBtn: "📇 حفظ الكرت بالهاتف (.vcf)",
@@ -27,7 +27,7 @@ const translations = {
     waSubmitBtn: "إرسال الطلب عبر WhatsApp الآن",
     
     // WhatsApp Form Options
-    waOptService1: "⚡ أتمتة المهام والعمليات (n8n Automations)",
+    waOptService1: "⚡ منصة أتمتة مخصصة (SuperAuto)",
     waOptService2: "🖥️ تجهيز وإدارة السيرفرات (Linux Server Setup & Management)",
     waOptService3: "🌐 تطوير موقع ويب إلكتروني (Web Development)",
     waOptService4: "🔗 ربط وتكامل API (API Integration & Webhooks)",
@@ -39,7 +39,7 @@ const translations = {
     
     // About Me
     aboutTitle: "نبذة عني",
-    aboutText: 'أنا <strong>الصالح أحمد الحياري</strong>، أعمل في مجال إدارة وتجهيز السيرفرات، وبناء أتمتة للمهام والعمليات باستخدام <strong>n8n</strong>، بالإضافة لتطوير مواقع الويب. أركز على تقديم حلول عملية ومباشرة تساعد في تنظيم العمل وتسهيل الربط بين الخدمات.',
+    aboutText: "أنا <strong>الصالح أحمد الحياري</strong>، أعمل في مجال إدارة وتجهيز السيرفرات، وبناء <strong>منصات أتمتة مخصصة</strong> للمهام والعمليات، بالإضافة لتطوير مواقع الويب. أركز على تقديم حلول عملية ومباشرة تساعد في تنظيم العمل وتسهيل الربط بين الخدمات.",
     skillServer: "إدارة سيرفرات",
     skillWeb: "تطوير ويب",
     
@@ -64,13 +64,6 @@ const translations = {
     serverCliDesc: 'تيرمينال إدارة السيرفرات المتقدمة (Server Management Node). اكتب <code dir="ltr">help</code> لرؤية أوامر السيرفر.',
     serverCliWelcome: "[SERVER NODE CONNECTED] أهلاً بك في تيرمينال إدارة السيرفرات (Server CLI)!",
     
-    // n8n Section
-    n8nTitle: "أحدث أتمتة وسير العمل (n8n)",
-    loadingN8n: "جاري تحميل أتمتة n8n...",
-    noN8n: "لا توجد أتمتة نشطة حالياً.",
-    n8nActive: "نشط",
-    n8nInactive: "غير نشط",
-    n8nDownload: "📥 تحميل JSON",
     
     // Side Projects Section
     sideProjectsTitle: "مشاريع جانبية",
@@ -96,7 +89,7 @@ const translations = {
     
     // Automation ROI Calculator
     roiTitle: "حاسبة توفير الوقت والمال بالأتمتة 🧮",
-    roiDesc: "احسب كم من الوقت والمبالغ المالية يمكنك توفيرها شهرياً عند تحويل المهام الروتينية إلى أتمتة ذكية باستخدام n8n:",
+    roiDesc: "احسب كم من الوقت والمبالغ المالية يمكنك توفيرها شهرياً عند تحويل المهام الروتينية إلى أتمتة ذكية:",
     roiEmployeesLabel: "عدد الموظفين / فريق العمل:",
     roiHoursLabel: "ساعات المهام اليدوية يومياً (لكل شخص):",
     roiRateLabel: "متوسط أجر الساعة التقديري ($):",
@@ -108,14 +101,13 @@ const translations = {
     // All Projects Page Specific
     allProjectsPageTitle: "جميع المشاريع والأعمال - الصالح حياري",
     allProjectsHeaderTitle: "🚀 جميع المشاريع والأعمال",
-    allProjectsHeaderSub: "استكشف مستودعات GitHub، أتمتات n8n، المواقع الإلكترونية، والمشاريع الجانبية في مكان واحد.",
+    allProjectsHeaderSub: "استكشف مستودعات GitHub، المواقع الإلكترونية، والمشاريع الجانبية في مكان واحد.",
     backHomeBtn: "🏠 الصفحة الرئيسية",
     searchPlaceholder: "🔍 ابحث باسم المشروع أو الكلمات المفتاحية...",
     
     // Category Tabs
     catAll: "🌐 الكل",
     catGithub: "💻 مشاريع GitHub",
-    catN8n: "⚡ أتمتة n8n",
     catWebsites: "🌐 مواقع إلكترونية",
     catSide: "👤 مشاريع جانبية",
     catCreations: "🎨 إبداعات عشوائية",
@@ -128,7 +120,7 @@ const translations = {
     pageTitle: "Portfolio & Projects - Alsaleh Al-Hayari",
     name: "Alsaleh Ahmad Al-Hayari",
     location: "Jordan 🇯🇴",
-    bio: '"Server Management | n8n Automation | Web Development"',
+    bio: '"Server Management | Custom Automation Platforms | Web Development"',
     
     // Quick Icons & vCard
     vcardBtn: "📇 Save Contact Card (.vcf)",
@@ -148,7 +140,7 @@ const translations = {
     waSubmitBtn: "Send Request via WhatsApp Now",
     
     // WhatsApp Form Options
-    waOptService1: "⚡ Task & Workflow Automation (n8n)",
+    waOptService1: "⚡ Custom automation platform (SuperAuto)",
     waOptService2: "🖥️ Linux Server Setup & Management (VPS)",
     waOptService3: "🌐 Web Application Development",
     waOptService4: "🔗 API Integration & Webhooks",
@@ -160,7 +152,7 @@ const translations = {
     
     // About Me
     aboutTitle: "About Me",
-    aboutText: 'I am <strong>Alsaleh Ahmad Al-Hayari</strong>, specializing in server setup & management, workflow automation via <strong>n8n</strong>, and modern web development. I focus on delivering practical, scalable tech solutions that streamline business operations.',
+    aboutText: "I am <strong>Alsaleh Ahmad Al-Hayari</strong>, specializing in server setup & management, <strong>custom automation platforms</strong>, and modern web development. I focus on delivering practical solutions that organise work and make connecting services easier.",
     skillServer: "Server Management",
     skillWeb: "Web Development",
     
@@ -185,13 +177,6 @@ const translations = {
     serverCliDesc: 'Advanced Server Management CLI Node. Type <code dir="ltr">help</code> to see server commands.',
     serverCliWelcome: "[SERVER NODE CONNECTED] Welcome to Server Management CLI!",
     
-    // n8n Section
-    n8nTitle: "Latest n8n Automations & Workflows",
-    loadingN8n: "Loading n8n automations...",
-    noN8n: "No active workflows currently.",
-    n8nActive: "Active",
-    n8nInactive: "Inactive",
-    n8nDownload: "📥 Download JSON",
     
     // Side Projects Section
     sideProjectsTitle: "Side Portfolios & Projects",
@@ -217,7 +202,7 @@ const translations = {
     
     // Automation ROI Calculator
     roiTitle: "Automation Time & Money Saved Calculator 🧮",
-    roiDesc: "Calculate how much time and money you can save monthly by automating routine tasks with n8n:",
+    roiDesc: "Calculate how much time and money you can save monthly by automating routine tasks:",
     roiEmployeesLabel: "Number of Team Members:",
     roiHoursLabel: "Manual Task Hours / Day (Per Person):",
     roiRateLabel: "Estimated Hourly Wage ($):",
@@ -229,14 +214,13 @@ const translations = {
     // All Projects Page Specific
     allProjectsPageTitle: "All Projects & Automations - Alsaleh Al-Hayari",
     allProjectsHeaderTitle: "🚀 All Projects & Automations",
-    allProjectsHeaderSub: "Explore all GitHub repositories, n8n workflows, websites, and side projects in one unified directory.",
+    allProjectsHeaderSub: "Explore GitHub repositories, websites, and side projects in one place.",
     backHomeBtn: "🏠 Back to Home",
     searchPlaceholder: "🔍 Search by project name or keywords...",
     
     // Category Tabs
     catAll: "🌐 All",
     catGithub: "💻 GitHub Repos",
-    catN8n: "⚡ n8n Automations",
     catWebsites: "🌐 Live Websites",
     catSide: "👤 Side Portfolios",
     catCreations: "🎨 Random Creations",
@@ -249,8 +233,8 @@ const translations = {
 /* Keys added with the redesigned layout */
 Object.assign(translations.ar, {
   founderOf: "مؤسس",
-  startupTitle: "شركتي الناشئة",
-  startupDesc: 'GLTCH شركة <strong>Agentic Media-Tech Heavy</strong>: إعلام بحجم كبير يقوم على تقنية ثقيلة ووكلاء ذكاء اصطناعي. نعمل مع عملائنا اليوم، وما زلنا نبني المزيد.',
+  startupTitle: "فريقنا الصغير",
+  startupDesc: "GLTCH فريق صغير <strong>Agentic Media-Tech Heavy</strong>: إعلام بحجم كبير يقوم على تقنية ثقيلة ووكلاء ذكاء اصطناعي. نعمل مع عملائنا اليوم، وما زلنا نبني المزيد.",
   pillarAgentic: '<li>وكلاء AI ينتجون المحتوى</li><li>نشر وإدارة آلية للحسابات</li><li>نؤتمت حياتك وعملك</li>',
   pillarMedia: '<li>ندير الميديا ونخلّيك تنتشر بشكل فيروسي</li><li>نصمّم الميديا تبعتك لتوصل لعملائك</li><li>نصوّر ونخرج البثوث</li><li>إنتاج إبداعي</li>',
   pillarTech: '<li>عندنا داتا سنتر</li><li>نبرمج لك شيئاً خارجاً عن المألوف</li><li>نهكّر ونصلّح</li><li>نحميك</li><li>بنية تقنية للإعلام</li>',
@@ -260,11 +244,11 @@ Object.assign(translations.ar, {
   navProjects: "المشاريع",
   navTerminal: "التيرمينال",
   navContact: "تواصل",
-  heroLead: "أبني أتمتة للمهام باستخدام n8n، أجهّز وأدير السيرفرات، وأطوّر مواقع ويب عملية ومباشرة.",
+  heroLead: "أبني منصات أتمتة مخصصة، أجهّز وأدير السيرفرات، وأطوّر مواقع ويب عملية ومباشرة.",
   heroContactBtn: "اطلب خدمة",
   servicesTitle: "الخدمات",
-  svc1Title: "أتمتة n8n",
-  svc1Desc: "بناء سير عمل يربط أدواتك ببعضها وينفّذ المهام المتكررة تلقائياً.",
+  svc1Title: "منصات أتمتة مخصصة",
+  svc1Desc: "SuperAuto: منصة أتمتة نبنيها لشغلك تحديداً، تنفّذ المهام المتكررة تلقائياً.",
   svc2Title: "إدارة السيرفرات",
   svc2Desc: "تجهيز وإدارة سيرفرات Linux و VPS ونشر التطبيقات عليها.",
   svc3Title: "تطوير الويب",
@@ -278,8 +262,8 @@ Object.assign(translations.ar, {
 
 Object.assign(translations.en, {
   founderOf: "Founder of",
-  startupTitle: "My Startup",
-  startupDesc: 'GLTCH is an <strong>agentic, media-tech heavy</strong> company: high-volume media built on heavy technology and AI agents. We work with clients today and are still building more.',
+  startupTitle: "Our Small Team",
+  startupDesc: "GLTCH is a small <strong>agentic, media-tech heavy</strong> team: high-volume media built on heavy technology and AI agents. We work with clients today and are still building more.",
   pillarAgentic: '<li>AI agents that produce content</li><li>Automated publishing and account management</li><li>We automate your life and work</li>',
   pillarMedia: '<li>We run your media and make you go viral</li><li>We design your media so it reaches your clients</li><li>We shoot and direct live streams</li><li>Creative production</li>',
   pillarTech: '<li>Our own data center</li><li>We build software out of the ordinary</li><li>We hack and we fix</li><li>We protect you</li><li>Technical infrastructure for media</li>',
@@ -289,11 +273,11 @@ Object.assign(translations.en, {
   navProjects: "Projects",
   navTerminal: "Terminal",
   navContact: "Contact",
-  heroLead: "I build task automation with n8n, set up and manage servers, and develop practical, straightforward websites.",
+  heroLead: "I build custom automation platforms, set up and manage servers, and develop practical, straightforward websites.",
   heroContactBtn: "Request a service",
   servicesTitle: "Services",
-  svc1Title: "n8n Automation",
-  svc1Desc: "Workflows that connect your tools and run repetitive tasks automatically.",
+  svc1Title: "Custom automation platforms",
+  svc1Desc: "SuperAuto: an automation platform built for your own work that runs repetitive tasks automatically.",
   svc2Title: "Server Management",
   svc2Desc: "Setting up and managing Linux and VPS servers and deploying apps on them.",
   svc3Title: "Web Development",
@@ -360,7 +344,6 @@ Object.assign(translations.ar, {
   statClientSites: "مواقع عملاء على الإنترنت",
   statClinic: "مشاريع قيد التطوير",
   statFrontends: "واجهات تصميمية",
-  statWorkflows: "سير عمل n8n منشورة",
   shifaCaseBtn: "اقرأ دراسة الحالة",
   gltchPageBtn: "صفحة GLTCH الكاملة",
   navShifaLink: "Shifa",
@@ -377,7 +360,7 @@ Object.assign(translations.ar, {
   caseTechH: "التقنيات",
   caseOutcomeH: "المُخرَج",
   caseOutcome: "منصة منشورة تعمل بالعربية والإنجليزية وتخدم العيادات بالاشتراك. قريباً: إدارة الصيدلية والمخزون، والربط مع الصيدليات، وتطبيق ويندوز (نسخة تجريبية متاحة).",
-  gltchHeroLead: "شركة ناشئة Agentic Media-Tech Heavy: إعلام بحجم كبير يقوم على تقنية ثقيلة ووكلاء ذكاء اصطناعي. نعمل مع عملائنا اليوم، وما زلنا نبني المزيد.",
+  gltchHeroLead: "فريق صغير Agentic Media-Tech Heavy: إعلام بحجم كبير يقوم على تقنية ثقيلة ووكلاء ذكاء اصطناعي. نعمل مع عملائنا اليوم، وما زلنا نبني المزيد.",
   gltchRequestBtn: "اطلب خدمة من GLTCH",
   gltchFounderLine: "المؤسس: الصالح أحمد الحياري",
   gltchServicesTitle: "ماذا نقدّم",
@@ -402,7 +385,6 @@ Object.assign(translations.en, {
   statClientSites: "Client websites live",
   statClinic: "Projects in development",
   statFrontends: "Design front-ends",
-  statWorkflows: "Published n8n workflows",
   shifaCaseBtn: "Read the case study",
   gltchPageBtn: "Full GLTCH page",
   navShifaLink: "Shifa",
@@ -419,7 +401,7 @@ Object.assign(translations.en, {
   caseTechH: "Technology",
   caseOutcomeH: "Outcome",
   caseOutcome: "A live platform in Arabic and English that serves clinics by subscription. Coming soon: pharmacy and inventory management, pharmacy connection, and a Windows app (a beta is available).",
-  gltchHeroLead: "An agentic, media-tech heavy startup: high-volume media built on heavy technology and AI agents. We work with clients today and are still building more.",
+  gltchHeroLead: "A small agentic, media-tech heavy team: high-volume media built on heavy technology and AI agents. We work with clients today and are still building more.",
   gltchRequestBtn: "Request a GLTCH service",
   gltchFounderLine: "Founder: Alsaleh Ahmad Al-Hayari",
   gltchServicesTitle: "What we do",
@@ -441,28 +423,28 @@ Object.assign(translations.en, {
 
 /* SuperAuto section */
 Object.assign(translations.ar, {
-  superautoTitle: "سوبر أوتو: أتمتة مخصصة لكل عميل",
-  superautoKicker: "منهجنا",
-  superautoStory: "لا نركّب أدوات جاهزة على عملك. نفهم متطلباتك، ثم نبني منصة أتمتة خاصة بك تعمل كتطبيق أو خدمة ويب.",
+  superautoTitle: "سوبر أوتو: منصة أتمتة مخصصة",
+  superautoKicker: "شو هو سوبر أوتو؟",
+  superautoStory: "الاسم حرفياً: «سوبر» يعني الفائق، و«أوتو» اختصار «أوتوميشن» أي الأتمتة، وهي أن يتنفّذ الشغل المتكرر لحاله. وعملياً: منصة أتمتة نبنيها خصيصاً لشغلك، تعمل كتطبيق أو خدمة ويب.",
   superautoF1T: "نفهم متطلباتك",
   superautoF1D: "نجلس معك لفهم طريقة عملك وأدواتك والنتيجة التي تريدها، قبل كتابة أي سطر برمجي.",
   superautoF2T: "منصة مخصصة لعملك",
-  superautoF2D: "نبني الأتمتة المطلوبة من الصفر، بدون الاعتماد على منصات جاهزة تفرض طريقتها عليك.",
-  superautoF3T: "تتحمل الحركة العالية",
-  superautoF3D: "منصات الأتمتة الجاهزة لا تتحمل حركة المرور العالية. نصمم أنظمتنا لتتوسع مع عملك ونوزّعها حيث تحتاج."
+  superautoF2D: "نبني الأتمتة المطلوبة من الصفر، على قياس طريقة شغلك أنت.",
+  superautoF3T: "مستقرة وتكبر معك",
+  superautoF3D: "نصمّمها لتشتغل بثبات وتتوسع مع زيادة شغلك."
 });
 
 /* SuperAuto section */
 Object.assign(translations.en, {
-  superautoTitle: "SuperAuto: automation built for each client",
-  superautoKicker: "Our approach",
-  superautoStory: "We do not install ready-made tools on your business. We understand your requirements, then build an automation platform just for you that runs as an app or web service.",
+  superautoTitle: "SuperAuto: a custom automation platform",
+  superautoKicker: "What is SuperAuto?",
+  superautoStory: "Literally: “Super” means above and beyond, and “Auto” is short for automation, meaning repetitive work that runs by itself. In practice: an automation platform built specifically for your work, running as an app or web service.",
   superautoF1T: "We understand your requirements",
   superautoF1D: "We sit down with you to learn how you work, which tools you use and the result you want, before writing a single line of code.",
   superautoF2T: "A platform built for your work",
-  superautoF2D: "We build the automation you need from scratch, without relying on ready-made platforms that impose their way of working.",
-  superautoF3T: "Built for heavy traffic",
-  superautoF3D: "Ready-made automation platforms cannot handle high traffic. We design our systems to scale with your business and spread them where needed."
+  superautoF2D: "We build the automation you need from scratch, shaped around the way you work.",
+  superautoF3T: "Stable and grows with you",
+  superautoF3D: "We design it to run steadily and to scale as your work grows."
 });
 
 let currentLang = localStorage.getItem('portfolio_lang') || 'ar';

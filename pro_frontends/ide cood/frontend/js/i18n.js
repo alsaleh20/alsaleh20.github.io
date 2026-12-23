@@ -6,10 +6,10 @@ const translations = {
     "logout_nav": { en: "Logout", ar: "تسجيل الخروج", tr: "Çıkış Yap" },
     "overview_title": { en: "Workspace Overview", ar: "نظرة عامة على مساحة العمل", tr: "Çalışma Alanına Bakış" },
     "overview_welcome": { en: "Welcome,", ar: "أهلاً بك،", tr: "Hoş Geldiniz," },
-    "overview_desc": { en: "Manage your isolated n8n hubs and real-time metrics.", ar: "إدارة محطات n8n المعزولة والمقاييس اللحظية.", tr: "İzole n8n ve gerçek zamanlı metriklerinizi yönetin." },
+    "overview_desc": { en: "Manage your isolated automation hubs and real-time metrics.", ar: "إدارة محطات الأتمتة المعزولة والمقاييس اللحظية.", tr: "İzole otomasyon ve gerçek zamanlı metriklerinizi yönetin." },
     "provision_btn": { en: "Provision New Host", ar: "إطلاق بيئة جديدة", tr: "Yeni Sunucu Başlat" },
     "initializing": { en: "Creating Sandbox Environment...", ar: "جاري تجهيز الحاوية...", tr: "Konteyner Hazırlanıyor..." },
-    "enter_n8n": { en: "Open n8n", ar: "الدخول لـ n8n", tr: "n8n'i Aç" },
+    "enter_n8n": { en: "Open automation", ar: "الدخول لمنصة الأتمتة", tr: "Otomasyonu Aç" },
     "cpu_title": { en: "CPU Load (Real-time)", ar: "حمل المعالج (مباشر)", tr: "İşlemci Yükü (Canlı)" },
     "ram_title": { en: "Memory Usage", ar: "استهلاك الذاكرة", tr: "Bellek Kullanımı" },
 
@@ -23,9 +23,9 @@ const translations = {
     "nav_getstarted": { en: "Get Started", ar: "ابدأ الآن", tr: "Başla" },
 
     "hero_title": {
-        en: "Cloud-Native IDE <br> <span class='highlight'>for Isolated n8n Hubs</span>",
-        ar: "بيئة تطوير سحابية <br> <span class='highlight'>لحاويات n8n المعزولة</span>",
-        tr: "Bulut Yerel IDE <br> <span class='highlight'>İzole n8n Hub'ları için</span>"
+        en: "Cloud-Native IDE <br> <span class='highlight'>for Isolated Automation Hubs</span>",
+        ar: "بيئة تطوير سحابية <br> <span class='highlight'>لحاويات الأتمتة المعزولة</span>",
+        tr: "Bulut Yerel IDE <br> <span class='highlight'>İzole Otomasyon Hub'ları için</span>"
     },
     "hero_text": {
         en: "Code and automate in a transcendent environment. hiary cood provisions Zero-Trust Docker containers instantly, bridging Monaco Editor with LSP over real-time WebSockets inside a stunning Spatial UI.",
@@ -36,7 +36,7 @@ const translations = {
     "hero_arch": { en: "View Architecture", ar: "عرض البنية", tr: "Mimariyi İncele" },
 
     "card1_title": { en: "Docker Orchestrator", ar: "منسق دوكر", tr: "Docker Düzenleyici" },
-    "card1_desc": { en: "Zero-Trust Sandbox provisioning of n8n images via API.", ar: "صندوق رمل معزول كلياً لإطلاق صور n8n برمجياً.", tr: "API aracılığıyla n8n imajlarının Zero-Trust hazırlığı." },
+    "card1_desc": { en: "Zero-Trust Sandbox provisioning of automation images via API.", ar: "صندوق رمل معزول كلياً لإطلاق صور الأتمتة برمجياً.", tr: "API aracılığıyla otomasyon imajlarının Zero-Trust hazırlığı." },
     "card2_title": { en: "Dynamic Routing", ar: "توجيه ديناميكي", tr: "Dinamik Yönlendirme" },
     "card2_desc": { en: "Reverse Proxy mapping subdomains to isolated containers.", ar: "توجيه وكيل عكسي لربط النطاقات بالحاويات المغلقة.", tr: "İzole konteynerlere alt alan adlarını yönlendiren Ters Proxy." },
     "card3_title": { en: "LSP Bridge", ar: "جسر LSP", tr: "LSP Köprüsü" },

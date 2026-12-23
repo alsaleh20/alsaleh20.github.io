@@ -760,7 +760,6 @@ main {
 }
 
 .badge-github { color: var(--accent); }
-.badge-n8n { color: var(--orange); }
 .badge-website { color: var(--lime); }
 .badge-side { color: #ff5c63; }
 .badge-creation { color: #b9a6ff; }
