@@ -26,11 +26,36 @@ const fallbackGitHubRepos = [
     stargazers_count: 5
   },
   {
+    name: 'n8n_master.skill',
+    description: 'مجموعة مهارات متقدمة لأتمتة سير العمل الربط الذكي مع n8n.',
+    html_url: 'https://github.com/alsaleh20/n8n_master.skill',
+    language: 'Python',
+    stargazers_count: 4
+  },
+  {
     name: 'PayFlow',
     description: 'نظام إدارة وتسهيل التدفق المالي والعمليات في بيئة العمل.',
     html_url: 'https://github.com/alsaleh20/PayFlow',
     language: 'HTML',
     stargazers_count: 3
+  }
+];
+
+// Fallback n8n Workflows
+const fallbackN8nWorkflows = [
+  {
+    name: 'وكيل إدارة المهام الذكي (Google Sheets + GPT-4o)',
+    description: 'وكيل ذكاء اصطناعي تفاعلي (AI Agent) يدير قائمة المهام داخل Google Sheets بالكامل من خلال فهم الأوامر.',
+    fileUrl: 'workflows/google_sheets_task_agent.json',
+    active: true,
+    updatedAt: new Date().toISOString()
+  },
+  {
+    name: 'مساعد البريد عبر تليجرام (Telegram Gmail Assistant)',
+    description: 'مساعد ذكي يتيح صياغة، ومراجعة، وحفظ الإيميلات كمسودات، وإرسالها مباشرة من تليجرام.',
+    fileUrl: 'workflows/telegram_gmail_assistant.json',
+    active: true,
+    updatedAt: new Date().toISOString()
   }
 ];
 
@@ -107,6 +132,7 @@ const staticCreations = [
 async function loadAllProjectsData() {
   const username = 'alsaleh20';
   let fetchedGithub = [];
+  let fetchedN8n = [];
 
   // Fetch GitHub
   try {
@@ -143,10 +169,25 @@ async function loadAllProjectsData() {
     fetchedGithub = fallbackGitHubRepos;
   }
 
+  // Fetch n8n
+  try {
+    const res = await fetch('https://nonapplicatory-hitchier-tu.ngrok-free.dev/webhook/get-latest-automations');
+    if (res.ok) {
+      const flows = await res.json();
+      if (Array.isArray(flows) && flows.length > 0) {
+        fetchedN8n = flows;
+      }
+    }
+  } catch (e) {}
+
+  if (!fetchedN8n || fetchedN8n.length === 0) {
+    fetchedN8n = fallbackN8nWorkflows;
+  }
+
   // Map GitHub Repos to unified format
   const hiddenRepos = ['alsaleh20.github.io'];
   const formattedGithub = fetchedGithub
-    .filter(repo => !repo.fork && !/n8n/i.test(`${repo.name} ${repo.description || ''}`) && !hiddenRepos.includes((repo.name || '').toLowerCase()))
+    .filter(repo => !repo.fork && !hiddenRepos.includes((repo.name || '').toLowerCase()))
     .map(repo => ({
       id: `gh-${repo.id || repo.name}`,
       category: 'github',
@@ -160,9 +201,26 @@ async function loadAllProjectsData() {
       metaIcon: `⭐ ${repo.stargazers_count || 0}`
     }));
 
+  // Map n8n Workflows
+  const formattedN8n = fetchedN8n.map(flow => ({
+    id: `n8n-${flow.id || flow.name}`,
+    category: 'n8n',
+    badgeClass: 'badge-n8n',
+    badgeText: 'n8n Workflow',
+    name: flow.name,
+    description_ar: flow.description || 'أتمتة سير عمل نشطة وجاهزة للاستخدام في منصة n8n.',
+    description_en: flow.description || 'Active workflow automation ready for n8n execution.',
+    url: flow.fileUrl || '#',
+    fileUrl: flow.fileUrl,
+    active: flow.active !== false,
+    metaLang: flow.active ? 'نشط / Active' : 'غير نشط / Inactive',
+    metaIcon: '⚡ Automation'
+  }));
+
   // Combine into master array
   allProjectsData = [
     ...formattedGithub,
+    ...formattedN8n,
     ...staticWebsites,
     ...staticCreations
   ];
@@ -220,6 +278,11 @@ function renderAllProjects() {
     const desc = escapeHTML(lang === 'en' ? item.description_en : item.description_ar);
     const url = escapeHTML(item.url);
 
+    let downloadBtn = '';
+    if (item.category === 'n8n' && item.fileUrl) {
+      downloadBtn = `<a href="${escapeHTML(item.fileUrl)}" download class="project-download">📥 ${lang === 'en' ? 'Download JSON' : 'تحميل JSON'}</a>`;
+    }
+
     card.innerHTML = `
       <span class="project-category-badge ${item.badgeClass}">${item.badgeText}</span>
       <h3 class="project-title">
@@ -231,6 +294,7 @@ function renderAllProjects() {
           <span class="lang-dot is-live"></span>
           ${escapeHTML(item.metaLang)}
         </span>
+        ${downloadBtn}
         <span class="project-stars" style="margin-left: 0.5rem;">${escapeHTML(item.metaIcon)}</span>
       </div>
     `;

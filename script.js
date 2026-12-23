@@ -49,11 +49,69 @@ const fallbackProjects = [
     stargazers_count: 1
   },
   {
+    name: 'n8n_master.skill',
+    html_url: 'https://github.com/alsaleh20/n8n_master.skill',
+    description: 'حزمة المهارات المتقدمة لبناء وأتمتة سيناريوهات وسير عمليات n8n الاحترافية.',
+    language: 'n8n',
+    stargazers_count: 1
+  },
+  {
     name: 'PayFlow',
     html_url: 'https://github.com/alsaleh20/PayFlow',
     description: 'مشروع PayFlow AR المتخصص في إدارة وتسهيل عمليات الدفع والتدفق المالي.',
     language: 'PHP',
     stargazers_count: 1
+  }
+];
+
+const fallbackWorkflows = [
+  {
+    id: '1',
+    name: 'معالجة حضور الطلاب (Ollama + n8n)',
+    description: 'أتمتة ذكية تستخدم نموذج Ollama لمعالجة بيانات حضور الطلاب وإرسال تقرير فوري عبر تليجرام.',
+    fileUrl: 'workflows/student_attendance.json',
+    active: true,
+    updatedAt: new Date().toISOString()
+  },
+  {
+    id: '2',
+    name: 'تجميع ونشر الأخبار تلقائياً على Telegram',
+    description: 'سير عمل يقوم بسحب الأخبار من قنوات تليجرام متعددة، تنظيف النصوص برمجياً، وإعادة نشرها تلقائياً.',
+    fileUrl: 'workflows/telegram_news_aggregator.json',
+    active: true,
+    updatedAt: new Date().toISOString()
+  },
+  {
+    id: '3',
+    name: 'بوابة إشعارات الويب الموحدة (Webhook Notification Hub)',
+    description: 'نظام موحد لاستقبال وتصنيف إشعارات الموقع الإلكتروني (الرسائل، الطلبات، الأخطاء، والنجاحات) وإرسالها فوراً إلى قنوات تليجرام المحددة.',
+    fileUrl: 'workflows/unified_webhook_input.json',
+    active: true,
+    updatedAt: new Date().toISOString()
+  },
+  {
+    id: '4',
+    name: 'توليد العملاء والبريد البارد (Gemini + GPT-4)',
+    description: 'منظومة متكاملة لجمع بيانات الشركات محلياً، استخراج البريد الإلكتروني باستخدام Gemini، وإرسال بريد تسويقي عبر GPT-4.',
+    fileUrl: 'workflows/ai_lead_generator.json',
+    active: true,
+    updatedAt: new Date().toISOString()
+  },
+  {
+    id: '5',
+    name: 'وكيل إدارة المهام الذكي (Google Sheets + GPT-4o)',
+    description: 'وكيل ذكاء اصطناعي تفاعلي (AI Agent) يدير قائمة المهام داخل Google Sheets بالكامل من خلال فهم الأوامر وإضافتها وتحديثها وحذفها.',
+    fileUrl: 'workflows/google_sheets_task_agent.json',
+    active: true,
+    updatedAt: new Date().toISOString()
+  },
+  {
+    id: '6',
+    name: 'مساعد البريد عبر تليجرام (Telegram Gmail Assistant Agent)',
+    description: 'مساعد ذكي يتيح صياغة، ومراجعة، وحفظ الإيميلات كمسودات، وإرسالها مباشرة من تليجرام باستخدام Gemini.',
+    fileUrl: 'workflows/telegram_gmail_assistant.json',
+    active: true,
+    updatedAt: new Date().toISOString()
   }
 ];
 
@@ -63,7 +121,7 @@ function renderProjects(repos) {
 
   const currentLang = localStorage.getItem('portfolio_lang') || 'ar';
   const hiddenRepos = ['alsaleh20.github.io'];
-  const filteredRepos = repos.filter(repo => !repo.fork && !/n8n/i.test(`${repo.name} ${repo.description || ''}`) && !hiddenRepos.includes((repo.name || '').toLowerCase()));
+  const filteredRepos = repos.filter(repo => !repo.fork && !hiddenRepos.includes((repo.name || '').toLowerCase()));
 
   if (filteredRepos.length === 0) {
     container.innerHTML = `<p class="no-projects">${currentLang === 'en' ? 'No public projects found.' : 'لا توجد مشاريع عامة حالياً.'}</p>`;
@@ -95,10 +153,58 @@ function renderProjects(repos) {
   });
 }
 
+function renderWorkflows(workflows) {
+  const container = document.getElementById('n8n-container');
+  if (!container) return;
+
+  const currentLang = localStorage.getItem('portfolio_lang') || 'ar';
+
+  if (workflows.length === 0) {
+    container.innerHTML = `<p class="no-projects">${currentLang === 'en' ? 'No active automations found.' : 'لا توجد أتمتة نشطة حالياً.'}</p>`;
+    return;
+  }
+
+  container.innerHTML = '';
+  workflows.forEach(flow => {
+    const card = document.createElement('div');
+    card.className = 'project-card';
+
+    const safeTitle = escapeHTML(flow.name);
+    const fallbackDesc = currentLang === 'en' ? 'Active workflow automation ready for n8n execution.' : 'أتمتة سير عمل نشطة وجاهزة للاستخدام في منصة n8n.';
+    const safeDesc = escapeHTML(flow.description || fallbackDesc);
+    const formattedDate = new Date(flow.updatedAt).toLocaleDateString(currentLang === 'en' ? 'en-US' : 'ar-JO', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+    const fileUrl = flow.fileUrl ? escapeHTML(flow.fileUrl) : null;
+    const activeLabel = flow.active ? (currentLang === 'en' ? 'Active' : 'نشط') : (currentLang === 'en' ? 'Inactive' : 'غير نشط');
+    const downloadLabel = currentLang === 'en' ? '📥 Download JSON' : '📥 تحميل JSON';
+
+    card.innerHTML = `
+      <h3 class="project-title" style="color: var(--white); margin-bottom: 0.5rem;">
+        ${safeTitle}
+      </h3>
+      <p class="project-desc">${safeDesc}</p>
+      <div class="project-meta" style="margin-top: 0.75rem;">
+        <span class="project-lang">
+          <span class="lang-dot is-live"></span>
+          ${activeLabel}
+        </span>
+        ${fileUrl ? `<a href="${fileUrl}" download class="project-download">${downloadLabel}</a>` : ''}
+        <span class="project-stars" style="margin-left: 0.5rem;">📅 ${formattedDate}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
 window.addEventListener('languageChanged', () => {
   try {
     const cachedRepos = localStorage.getItem('alsaleh20_repos_cache');
     if (cachedRepos) renderProjects(JSON.parse(cachedRepos));
+    const cachedFlows = localStorage.getItem('n8n_workflows_cache');
+    if (cachedFlows) renderWorkflows(JSON.parse(cachedFlows));
   } catch (e) { }
 });
 
@@ -149,6 +255,38 @@ async function fetchProjects() {
   }
 
   renderProjects(fallbackProjects);
+}
+
+async function fetchN8NWorkflows() {
+  const webhookUrl = 'https://nonapplicatory-hitchier-tu.ngrok-free.dev/webhook/get-latest-automations';
+
+  try {
+    const cachedData = localStorage.getItem('n8n_workflows_cache');
+    if (cachedData) {
+      const parsed = JSON.parse(cachedData);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        renderWorkflows(parsed);
+      }
+    }
+  } catch (e) {
+    console.warn('n8n Cache read error:', e);
+  }
+
+  try {
+    const response = await fetch(webhookUrl);
+    if (response.ok) {
+      const workflows = await response.json();
+      if (Array.isArray(workflows) && workflows.length > 0) {
+        localStorage.setItem('n8n_workflows_cache', JSON.stringify(workflows));
+        renderWorkflows(workflows);
+        return;
+      }
+    }
+  } catch (error) {
+    console.warn('Failed to fetch from n8n webhook, using fallback workflows', error);
+  }
+
+  renderWorkflows(fallbackWorkflows);
 }
 
 function escapeHTML(str) {
@@ -420,7 +558,15 @@ function executeCommand(cmd) {
         '2. Salt Time News    - Salt Time News Website (https://ashrafaldbas.com/)\n\n' +
         'GitHub Repositories:\n' +
         '3. linkedin_ai.skill  - Content creation automation for LinkedIn\n' +
-        '4. PayFlow           - Financial flow & payment management system\n\n' +
+        '4. n8n_master.skill  - Advanced n8n workflow templates\n' +
+        '5. PayFlow           - Financial flow & payment management system\n\n' +
+        'n8n Workflows:\n' +
+        '6. Student Attendance Processing (Ollama + n8n)\n' +
+        '7. Telegram News Aggregator Scraper\n' +
+        '8. Unified Webhook Notifications Hub\n' +
+        '9. AI Lead Generator & Cold Outreach (Gemini + GPT-4)\n' +
+        '10. Task Management AI Agent (Google Sheets + GPT-4o)\n' +
+        '11. Telegram Gmail Assistant Agent (Gemini)\n\n' +
         'Type "puretouch", "salttime", or "github" to open them.');
       break;
     case 'puretouch':
@@ -1136,6 +1282,7 @@ function calculateAutomationRoi() {
 
 document.addEventListener('DOMContentLoaded', () => {
   fetchProjects();
+  fetchN8NWorkflows();
   calculateAutomationRoi();
 });
 

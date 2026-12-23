@@ -64,6 +64,13 @@ const translations = {
     serverCliDesc: 'تيرمينال إدارة السيرفرات المتقدمة (Server Management Node). اكتب <code dir="ltr">help</code> لرؤية أوامر السيرفر.',
     serverCliWelcome: "[SERVER NODE CONNECTED] أهلاً بك في تيرمينال إدارة السيرفرات (Server CLI)!",
     
+    // n8n Section
+    n8nTitle: "أتمتات منشورة (n8n)",
+    loadingN8n: "جاري تحميل أتمتة n8n...",
+    noN8n: "لا توجد أتمتة نشطة حالياً.",
+    n8nActive: "نشط",
+    n8nInactive: "غير نشط",
+    n8nDownload: "📥 تحميل JSON",
     
     // Side Projects Section
     sideProjectsTitle: "مشاريع جانبية",
@@ -108,6 +115,7 @@ const translations = {
     // Category Tabs
     catAll: "🌐 الكل",
     catGithub: "💻 مشاريع GitHub",
+    catN8n: "⚡ أتمتة n8n",
     catWebsites: "🌐 مواقع إلكترونية",
     catSide: "👤 مشاريع جانبية",
     catCreations: "🎨 إبداعات عشوائية",
@@ -177,6 +185,13 @@ const translations = {
     serverCliDesc: 'Advanced Server Management CLI Node. Type <code dir="ltr">help</code> to see server commands.',
     serverCliWelcome: "[SERVER NODE CONNECTED] Welcome to Server Management CLI!",
     
+    // n8n Section
+    n8nTitle: "Published automations (n8n)",
+    loadingN8n: "Loading n8n automations...",
+    noN8n: "No active workflows currently.",
+    n8nActive: "Active",
+    n8nInactive: "Inactive",
+    n8nDownload: "📥 Download JSON",
     
     // Side Projects Section
     sideProjectsTitle: "Side Portfolios & Projects",
@@ -221,6 +236,7 @@ const translations = {
     // Category Tabs
     catAll: "🌐 All",
     catGithub: "💻 GitHub Repos",
+    catN8n: "⚡ n8n Automations",
     catWebsites: "🌐 Live Websites",
     catSide: "👤 Side Portfolios",
     catCreations: "🎨 Random Creations",
@@ -344,6 +360,7 @@ Object.assign(translations.ar, {
   statClientSites: "مواقع عملاء على الإنترنت",
   statClinic: "مشاريع قيد التطوير",
   statFrontends: "واجهات تصميمية",
+  statWorkflows: "سير عمل n8n منشورة",
   shifaCaseBtn: "اقرأ دراسة الحالة",
   gltchPageBtn: "صفحة GLTCH الكاملة",
   navShifaLink: "Shifa",
@@ -385,6 +402,7 @@ Object.assign(translations.en, {
   statClientSites: "Client websites live",
   statClinic: "Projects in development",
   statFrontends: "Design front-ends",
+  statWorkflows: "Published n8n workflows",
   shifaCaseBtn: "Read the case study",
   gltchPageBtn: "Full GLTCH page",
   navShifaLink: "Shifa",
