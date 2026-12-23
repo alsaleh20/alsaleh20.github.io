@@ -524,7 +524,7 @@ Object.assign(translations.ar, {
   driverBarQwen: 'Qwen2.5-Coder 7B: تواصل مباشر',
   driverChartNote: 'قياس أولي من نسخة غير مستقرة. القيم نسبية: 100 هي سرعة كل نموذج دون التواصل المباشر، والجزء الباهت هو مدى النتيجة (125 إلى 130).',
   driverCudaH: 'التجربة 2: CUDA على كرت AMD',
-  driverCuda: 'في تجارب أولية، قدرت أطبّق فكرة أنوية CUDA (CUDA Cores) على كروت AMD بمكتبات CUDA، بعد إعادة كتابتها بلغة Rust، واشتغل الكود بشكل أصلي (Native) على كرت RX 5700 XT. والكرت لحاله أعطى زيادة 16% بسرعة الاستدلال.',
+  driverCuda: 'في تجارب أولية، قدرت أطبّق فكرة أنوية CUDA (CUDA Cores) على كروت AMD: كتبت بلغة Rust مكتبات خاصة فيّ، بتشتغل بطريقة مشابهة لمكتبات CUDA (مش إعادة كتابة لمكتبات CUDA نفسها)، وبتخلي كرت AMD يفهم مكتبات CUDA ومكتباتي. واشتغل الكود بشكل أصلي (Native) على كرت RX 5700 XT، والكرت لحاله أعطى زيادة 16% بسرعة الاستدلال. ومكتباتي أعطت بشكل أولي 22% زيادة في الأداء الخام، وبتقوّي أداء الكرت العام حتى بالألعاب.',
   driverLangH: 'اللغات المستخدمة',
   driverBack: 'عودة إلى المشاريع المستقبلية'
 });
@@ -548,7 +548,7 @@ Object.assign(translations.en, {
   driverBarQwen: 'Qwen2.5-Coder 7B: direct card-to-card',
   driverChartNote: 'A preliminary measurement from an unstable version. Values are relative: 100 is each model’s speed without direct communication, and the faded part is the range of results (125 to 130).',
   driverCudaH: 'Experiment 2: CUDA on an AMD card',
-  driverCuda: 'In early experiments, I applied the idea of CUDA cores to AMD cards using the CUDA libraries, after rewriting them in Rust, and the code ran natively on the RX 5700 XT. That card on its own showed a 16% gain in inference speed.',
+  driverCuda: 'In early experiments, I applied the idea of CUDA cores to AMD cards: I wrote my own libraries in Rust that work in a way similar to the CUDA libraries (not a rewrite of the CUDA libraries themselves) and let the AMD card understand both CUDA libraries and mine. The code ran natively on the RX 5700 XT, and that card on its own showed a 16% gain in inference speed. In early results my libraries added 22% in raw performance, making the card stronger overall, including in games.',
   driverLangH: 'Languages used',
   driverBack: 'Back to future projects'
 });
