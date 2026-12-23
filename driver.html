@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05080d">
+  <meta name="description" content="كرتان من شركتين مختلفتين يشتغلان كأنهما فريق واحد.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="تعريف (Driver) موحّد لـ NVIDIA و AMD | الصالح أحمد الحياري">
+  <meta property="og:description" content="كرتان من شركتين مختلفتين يشتغلان كأنهما فريق واحد.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alsaleh20.github.io/driver.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:image" content="https://alsaleh20.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://alsaleh20.github.io/driver.html">
+  <title>تعريف (Driver) موحّد لـ NVIDIA و AMD | الصالح أحمد الحياري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="nav">
+    <div class="shell nav-inner">
+      <a class="brand glitch" href="index.html">ALSALEH</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="backHomeBtn">🏠 الصفحة الرئيسية</a></li>
+        <li><a href="index.html#future" data-i18n="navFuture">مستقبلاً</a></li>
+        <li><a href="index.html#contact" data-i18n="navContact">تواصل</a></li>
+      </ul>
+      <select id="lang-select" class="lang-switcher-btn" onchange="changeLanguage(this.value)"
+        aria-label="Language / اللغة / 語言">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="zh-TW">繁體中文（台灣）</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="page-head">
+      <span class="hero-kicker mono">FUTURE PROJECT</span>
+      <h1 class="glitch" data-i18n="futureDriverT">تعريف (Driver) موحّد لـ NVIDIA و AMD</h1>
+      <p data-i18n="driverSummary">كرتان من شركتين مختلفتين يشتغلان كأنهما فريق واحد.</p>
+    </header>
+
+    <div class="case-body">
+      <section class="panel tone-cyan case-wide">
+        <h2 class="case-h" data-i18n="driverStoryH">القصة</h2>
+        <p class="about-text" data-i18n="driverStory">الفكرة بدأت من سؤال: ليش ما يشتغل كرت NVIDIA وكرت AMD مع بعض بدرايفر واحد؟ المشروع هدفه تشغيل الذكاء الاصطناعي على الاثنين معاً بكفاءة أعلى. النسخة الحالية أولية وغير قابلة للاستخدام، والمتوقع أن تجهز نسخة قابلة للاستخدام خلال سنتين أو أكثر.</p>
+      </section>
+      <section class="panel tone-orange">
+        <h2 class="case-h" data-i18n="driverSetupH">عتاد التجربة</h2>
+        <ul class="case-list" data-i18n="driverSetup"><li><strong>AMD:</strong> Radeon RX 5700 XT بذاكرة 8 جيجا.</li><li><strong>NVIDIA:</strong> GeForce RTX 3060 بذاكرة 8 جيجا.</li><li><strong>مجموع ذاكرة الكرتين:</strong> 16 جيجا.</li></ul>
+      </section>
+      <section class="panel tone-lime">
+        <h2 class="case-h" data-i18n="driverLangH">اللغات المستخدمة</h2>
+        <div class="skills-tags"><span class="skill-tag">CUDA</span><span class="skill-tag">Rust</span><span class="skill-tag">Assembly</span></div>
+      </section>
+      <section class="panel tone-cyan">
+        <h2 class="case-h" data-i18n="driverP2pH">التجربة 1: تواصل مباشر بين الكرتين</h2>
+        <p class="about-text" data-i18n="driverP2p">من خلال كنترولر اللوحة الأم، صار الكرتان يتبادلان البيانات تلقائياً دون إرسالها إلى المعالج. النتيجة الأولية: سرعة الاستدلال زادت 12%، لكن التشغيل غير مستقر لأن المشروع في أوله.</p>
+      </section>
+      <section class="panel tone-cyan">
+        <h2 class="case-h" data-i18n="driverChartH">سرعة الاستدلال (نسبية)</h2>
+        <figure class="bar-chart">
+          <div class="bar-row is-base">
+            <span class="bar-label" data-i18n="driverBarBase">البيانات تمر عبر المعالج</span>
+            <div class="bar-track"><span class="bar-fill" style="--v: 100" aria-hidden="true"></span><span class="bar-value">100</span></div>
+          </div>
+          <div class="bar-row is-new">
+            <span class="bar-label" data-i18n="driverBarP2p">تواصل مباشر بين الكرتين</span>
+            <div class="bar-track"><span class="bar-fill" style="--v: 112" aria-hidden="true"></span><span class="bar-value">112</span></div>
+          </div>
+          <figcaption data-i18n="driverChartNote">قياس أولي من نسخة غير مستقرة. القيم نسبية: 100 هي السرعة دون التواصل المباشر.</figcaption>
+        </figure>
+      </section>
+      <section class="panel tone-red case-wide">
+        <h2 class="case-h" data-i18n="driverCudaH">التجربة 2: CUDA على كرت AMD</h2>
+        <p class="about-text" data-i18n="driverCuda">في تجارب أولية، اشتغل كود CUDA بشكل أصلي (Native) على كرت RX 5700 XT.</p>
+        <p class="startup-cta"><a class="btn btn--primary" href="index.html#future" data-i18n="driverBack">عودة إلى المشاريع المستقبلية</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand glitch" href="index.html">ALSALEH</a>
+      <span data-i18n="footerRights">جميع الحقوق محفوظة © الصالح أحمد الحياري</span>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="i18n.zh.js"></script>
+  <script src="fx.js"></script>
+</body>
+
+</html>

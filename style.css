@@ -2117,3 +2117,13 @@ main {
     transform: none;
   }
 }
+
+/* Driver page: bar chart (bars start at zero; 112 is the full width) */
+.bar-chart { display: grid; gap: 0.9rem; margin: 0; }
+.bar-label { display: block; margin-bottom: 0.3rem; color: var(--white); font-size: 0.9rem; }
+.bar-track { display: flex; align-items: center; gap: 0.6rem; }
+.bar-fill { display: block; flex: none; width: calc((100% - 3rem) * var(--v) / 112); height: 18px; border-radius: 0 4px 4px 0; background: var(--grey); }
+[dir="rtl"] .bar-fill { border-radius: 4px 0 0 4px; }
+.is-new .bar-fill { background: var(--accent); }
+.bar-value { color: var(--white); font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; }
+.bar-chart figcaption { color: var(--grey); font-size: 0.82rem; }

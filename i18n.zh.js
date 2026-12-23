@@ -172,9 +172,9 @@ translations['zh-TW'] = {
   gltchStep4D: '負責日常營運與監控，並保護我們打造的成果。',
   navFuture: '未來',
   futureTitle: '未來專案',
-  futureKicker: '進行中：早期版本，尚無法使用',
+  futureKicker: '進行中：早期實驗，尚不穩定',
   futureDriverT: 'NVIDIA 與 AMD 的統一驅動程式',
-  futureDriverD: '一個驅動程式同時驅動 NVIDIA 與 AMD 顯示卡，以更高的效率在上面執行 AI。目前已有尚無法使用的早期版本，開發持續進行中。預計兩年或更久後推出可使用的版本。使用語言：CUDA、Rust 與 Assembly。',
+  futureDriverD: '一個驅動程式同時驅動 NVIDIA 與 AMD 顯示卡，以更高的效率執行 AI。首次以 RX 5700 XT 與 RTX 3060 測試，推論速度初步提升 12%。',
   superautoTitle: 'SuperAuto：客製化自動化平台',
   superautoKicker: '什麼是 SuperAuto？',
   superautoStory: '字面意思：「Super」代表超越一般，「Auto」是 automation（自動化）的縮寫，也就是讓重複的工作自己完成。實際上：這是專為您的工作打造的自動化平台，以應用程式或網路服務的形式運作。',
@@ -191,7 +191,23 @@ translations['zh-TW'] = {
   optPhone1: 'WhatsApp 1：0775858328',
   optPhone2: 'WhatsApp 2：0779511729',
   nameSaltTime: 'Salt Time',
-  nameZO1: 'ZO1 學院'
+  nameZO1: 'ZO1 學院',
+  driverMoreBtn: '專案故事與實驗',
+  driverSummary: '兩家不同廠商的顯示卡，像一個團隊一起工作。',
+  driverStoryH: '故事',
+  driverStory: '一切從一個問題開始：為什麼 NVIDIA 和 AMD 顯示卡不能用同一個驅動程式一起工作？本專案的目標是以更高的效率同時在兩者上執行 AI。目前為早期版本，尚無法使用；可使用的版本預計兩年或更久後推出。',
+  driverSetupH: '測試硬體',
+  driverSetup: '<li><strong>AMD：</strong>Radeon RX 5700 XT，8 GB。</li><li><strong>NVIDIA：</strong>GeForce RTX 3060，8 GB。</li><li><strong>兩張卡記憶體合計：</strong>16 GB。</li>',
+  driverP2pH: '實驗一：兩張卡直接通訊',
+  driverP2p: '透過主機板的控制器，兩張卡可自動交換資料，不需經過 CPU。初步結果：推論速度提升 12%，但由於專案仍在起步階段，運作尚不穩定。',
+  driverChartH: '推論速度（相對值）',
+  driverBarBase: '資料經由 CPU',
+  driverBarP2p: '兩卡直接通訊',
+  driverChartNote: '不穩定版本的初步量測。數值為相對值：100 代表未使用直接通訊時的速度。',
+  driverCudaH: '實驗二：在 AMD 顯示卡上執行 CUDA',
+  driverCuda: '在早期實驗中，CUDA 程式碼已能在 RX 5700 XT 上原生執行。',
+  driverLangH: '使用語言',
+  driverBack: '返回未來專案'
 };
 
 // Keyed by the workflow's JSON file name

@@ -443,18 +443,18 @@ Object.assign(translations.en, {
 Object.assign(translations.ar, {
   navFuture: "مستقبلاً",
   futureTitle: "مشاريع مستقبلية",
-  futureKicker: "قيد العمل: نسخة أولية غير قابلة للاستخدام بعد",
+  futureKicker: "قيد العمل: تجارب أولية، وغير مستقر بعد",
   futureDriverT: "تعريف (Driver) موحّد لـ NVIDIA و AMD",
-  futureDriverD: "درايفر واحد يشغّل كروت NVIDIA و AMD مع بعض، لتشغيل الذكاء الاصطناعي عليها بكفاءة أعلى. يوجد منه نسخة أولية غير قابلة للاستخدام بعد، والعمل عليه مستمر. المتوقع أن تجهز نسخة قابلة للاستخدام خلال سنتين أو أكثر. اللغات المستخدمة: CUDA و Rust و Assembly."
+  futureDriverD: "درايفر واحد يشغّل كروت NVIDIA و AMD مع بعض، لتشغيل الذكاء الاصطناعي عليها بكفاءة أعلى. أول تجربة على RX 5700 XT و RTX 3060 أعطت زيادة أولية 12% بسرعة الاستدلال."
 });
 
 /* Future projects section */
 Object.assign(translations.en, {
   navFuture: "Future",
   futureTitle: "Future Projects",
-  futureKicker: "In progress: an early version, not usable yet",
+  futureKicker: "In progress: early experiments, not stable yet",
   futureDriverT: "A unified driver for NVIDIA and AMD",
-  futureDriverD: "One driver that runs NVIDIA and AMD GPUs together, to run AI on them with higher efficiency. There is an early version that is not usable yet, and work continues. A usable version is expected in two years or more. Languages used: CUDA, Rust and Assembly."
+  futureDriverD: "One driver that runs NVIDIA and AMD GPUs together, to run AI on them with higher efficiency. A first test on an RX 5700 XT and an RTX 3060 showed a preliminary 12% gain in inference speed."
 });
 
 /* SuperAuto section */
@@ -503,6 +503,44 @@ Object.assign(translations.en, {
   optPhone2: 'WhatsApp 2: 0779511729',
   nameSaltTime: 'Salt Time',
   nameZO1: 'ZO1 Academy'
+});
+
+Object.assign(translations.ar, {
+  driverMoreBtn: 'قصة المشروع والتجارب',
+  driverSummary: 'كرتان من شركتين مختلفتين يشتغلان كأنهما فريق واحد.',
+  driverStoryH: 'القصة',
+  driverStory: 'الفكرة بدأت من سؤال: ليش ما يشتغل كرت NVIDIA وكرت AMD مع بعض بدرايفر واحد؟ المشروع هدفه تشغيل الذكاء الاصطناعي على الاثنين معاً بكفاءة أعلى. النسخة الحالية أولية وغير قابلة للاستخدام، والمتوقع أن تجهز نسخة قابلة للاستخدام خلال سنتين أو أكثر.',
+  driverSetupH: 'عتاد التجربة',
+  driverSetup: '<li><strong>AMD:</strong> Radeon RX 5700 XT بذاكرة 8 جيجا.</li><li><strong>NVIDIA:</strong> GeForce RTX 3060 بذاكرة 8 جيجا.</li><li><strong>مجموع ذاكرة الكرتين:</strong> 16 جيجا.</li>',
+  driverP2pH: 'التجربة 1: تواصل مباشر بين الكرتين',
+  driverP2p: 'من خلال كنترولر اللوحة الأم، صار الكرتان يتبادلان البيانات تلقائياً دون إرسالها إلى المعالج. النتيجة الأولية: سرعة الاستدلال زادت 12%، لكن التشغيل غير مستقر لأن المشروع في أوله.',
+  driverChartH: 'سرعة الاستدلال (نسبية)',
+  driverBarBase: 'البيانات تمر عبر المعالج',
+  driverBarP2p: 'تواصل مباشر بين الكرتين',
+  driverChartNote: 'قياس أولي من نسخة غير مستقرة. القيم نسبية: 100 هي السرعة دون التواصل المباشر.',
+  driverCudaH: 'التجربة 2: CUDA على كرت AMD',
+  driverCuda: 'في تجارب أولية، اشتغل كود CUDA بشكل أصلي (Native) على كرت RX 5700 XT.',
+  driverLangH: 'اللغات المستخدمة',
+  driverBack: 'عودة إلى المشاريع المستقبلية'
+});
+
+Object.assign(translations.en, {
+  driverMoreBtn: 'Project story and experiments',
+  driverSummary: 'Two GPUs from two different makers working as one team.',
+  driverStoryH: 'The story',
+  driverStory: 'It started with a question: why can’t an NVIDIA card and an AMD card work together under one driver? The goal is to run AI on both at once with higher efficiency. The current version is early and not usable; a usable one is expected in two years or more.',
+  driverSetupH: 'Test hardware',
+  driverSetup: '<li><strong>AMD:</strong> Radeon RX 5700 XT, 8 GB.</li><li><strong>NVIDIA:</strong> GeForce RTX 3060, 8 GB.</li><li><strong>Combined GPU memory:</strong> 16 GB.</li>',
+  driverP2pH: 'Experiment 1: the two cards talking directly',
+  driverP2p: 'Using the motherboard’s controller, the two cards exchange data automatically without sending it through the CPU. Early result: inference got 12% faster, but it is not stable yet because the project is at its start.',
+  driverChartH: 'Inference speed (relative)',
+  driverBarBase: 'Data goes through the CPU',
+  driverBarP2p: 'Direct card-to-card',
+  driverChartNote: 'A preliminary measurement from an unstable version. Values are relative: 100 is the speed without direct communication.',
+  driverCudaH: 'Experiment 2: CUDA on an AMD card',
+  driverCuda: 'In early experiments, CUDA code ran natively on the RX 5700 XT.',
+  driverLangH: 'Languages used',
+  driverBack: 'Back to future projects'
 });
 
 // First visit from a Chinese-language browser starts in Traditional Chinese
